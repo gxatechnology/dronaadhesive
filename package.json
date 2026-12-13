@@ -1,0 +1,29 @@
+{
+  "name": "drona-colmet-website",
+  "version": "1.0.0",
+  "description": "Enterprise corporate and product catalogue website for Drona Adhesives Private Limited (COLMET brand), engineered by GXA Technologies.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "server": "node server/index.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.10",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "gsap": "^3.15.1",
+    "nodemailer": "^6.10.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.8.3"
+  }
+}

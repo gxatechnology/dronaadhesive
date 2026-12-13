@@ -1,0 +1,333 @@
+---
+import { COMPANY, buildWhatsAppUrl } from '../data/company';
+import Icon from './Icon.astro';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Applications', href: '/applications/' },
+  { label: 'Industries', href: '/industries/' },
+  { label: 'Quality', href: '/certifications/' },
+  { label: 'Dealers', href: '/dealers/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/' || currentPath === '/index.html';
+  return currentPath.startsWith(href);
+};
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__facts">
+      <span><Icon name="shield" size={14} /> ISO 9001:2015 Certified</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Manufactured in accordance with BIS IS 15477:2019</span>
+      <span class="dot hide-sm" aria-hidden="true">·</span>
+      <span class="hide-sm">Mundka, New Delhi — Supplying Across India</span>
+    </div>
+    <div class="topbar__actions">
+      <a href={COMPANY.phones[0].href}><Icon name="phone" size={14} /> {COMPANY.phones[0].display}</a>
+      <a
+        href={buildWhatsAppUrl('Hello Drona Adhesives team, I would like information about COLMET products.')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="whatsapp" size={14} /> WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="/" class="brand-link" aria-label="Drona Adhesives Private Limited — COLMET Home">
+      <img
+        src={COMPANY.logo.webp}
+        alt={COMPANY.logo.alt}
+        width="160"
+        height="55"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="brand-sub">Drona Adhesives Pvt. Ltd.</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <ul>
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['nav-link', { 'is-active': isActive(link.href) }]}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a href="/contact/#enquiry-form" class="btn btn--primary btn--sm">Request Quote</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Mobile navigation" class="container mobile-drawer__inner">
+      <ul>
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['mobile-nav-link', { 'is-active': isActive(link.href) }]}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mobile-drawer__actions">
+        <a href="/contact/#enquiry-form" class="btn btn--primary">Request Quote</a>
+        <a
+          href={buildWhatsAppUrl('Hello Drona Adhesives team, I need assistance with COLMET products.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          <Icon name="whatsapp" size={18} /> WhatsApp {COMPANY.whatsappDisplay}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('navToggle');
+  const drawer = document.getElementById('mobileDrawer');
+
+  if (toggleBtn && drawer) {
+    const closeDrawer = () => {
+      drawer.setAttribute('hidden', '');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Open navigation menu');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.removeAttribute('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.setAttribute('aria-label', 'Close navigation menu');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        closeDrawer();
+        toggleBtn.focus();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', closeDrawer);
+    });
+  }
+</script>
+
+<style>
+  .topbar {
+    background: linear-gradient(90deg, var(--brand-deep) 0%, var(--brand-primary) 100%);
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .topbar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .topbar__facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .topbar__facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .topbar__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .topbar__actions a:hover {
+    color: #fb923c;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 76px;
+  }
+  .brand-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex-shrink: 0;
+  }
+  .brand-link img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .brand-sub {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .desktop-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.72rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    position: relative;
+  }
+  .nav-link:hover {
+    color: var(--brand-mid);
+    background-color: var(--brand-tint);
+  }
+  .nav-link.is-active {
+    color: var(--brand-primary);
+    background-color: var(--brand-tint);
+  }
+  .nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0.72rem;
+    right: 0.72rem;
+    bottom: 0.25rem;
+    height: 2px;
+    background-color: var(--accent);
+  }
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mobile-drawer {
+    border-top: 1px solid var(--border);
+    background-color: #ffffff;
+    padding-block: 1rem 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .mobile-drawer__inner ul {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+  }
+  .mobile-nav-link.is-active {
+    background-color: var(--brand-tint);
+    color: var(--brand-primary);
+    border-left: 3px solid var(--accent);
+  }
+  .mobile-drawer__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 1080px) {
+    .desktop-nav {
+      display: none;
+    }
+    .nav-toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 680px) {
+    .hide-sm {
+      display: none;
+    }
+    .header-cta .btn {
+      display: none;
+    }
+  }
+</style>

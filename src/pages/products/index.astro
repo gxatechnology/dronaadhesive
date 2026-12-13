@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { PRODUCTS, PRODUCT_CATEGORIES } from '../../data/products';
+
+const subCategories = [
+  'All',
+  'Tile Adhesives',
+  'Marble & Stone Fixing',
+  'Tile Grouts',
+  'Waterproofing',
+  'Bonding Agents',
+  'Primers',
+  'AAC Block Adhesives',
+  'Floor Hardening Products',
+];
+---
+
+<BaseLayout
+  title="COLMET Products Catalogue | Tile Adhesives, Epoxy Grouts & Construction Chemicals"
+  description="Browse all 19 verified COLMET products manufactured by Drona Adhesives Private Limited: Type 1-4 tile adhesives, marble adhesives, epoxy grouts, AAC block adhesive, and waterproofing chemicals."
+  canonicalPath="/products/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Products Catalogue' }]} dark />
+      <span class="kicker">COLMET® Product Portfolio</span>
+      <h1>Complete Construction Chemicals &amp; Tile Adhesive Catalogue</h1>
+      <p>
+        Filter all {PRODUCTS.length} verified COLMET formulations by category, application, or product code. Every
+        product links to its dedicated specification and TDS enquiry page.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalogue-controls card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <Icon name="search" size={18} />
+            <label for="productSearch" class="sr-only">Search products by name, code, or application</label>
+            <input
+              type="search"
+              id="productSearch"
+              placeholder="Search by product name, code (e.g. XD-400BL, XDP-301, WP-111), or application..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="subcat-wrap">
+            <label for="subCategorySelect" class="sr-only">Filter by application subcategory</label>
+            <select id="subCategorySelect">
+              {subCategories.map((sub) => (
+                <option value={sub === 'All' ? 'all' : sub}>{sub === 'All' ? 'All Applications' : sub}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter products by category">
+          <button type="button" class="filter-chip is-active" data-filter="all">
+            All Products ({PRODUCTS.length})
+          </button>
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <button type="button" class="filter-chip" data-filter={cat.id}>
+              {cat.label} ({cat.count})
+            </button>
+          ))}
+        </div>
+
+        <div class="results-bar">
+          <span id="resultsCount" aria-live="polite">Showing {PRODUCTS.length} of {PRODUCTS.length} products</span>
+          <button type="button" id="resetFiltersBtn" class="reset-link" hidden>Reset filters</button>
+        </div>
+      </div>
+
+      <div class="grid grid--3 product-grid" id="productGrid">
+        {PRODUCTS.map((product, idx) => (
+          <ProductCard product={product} eager={idx < 3} />
+        ))}
+      </div>
+
+      <div class="empty-state card" id="emptyState" hidden>
+        <h3>No matching COLMET products found</h3>
+        <p>Try clearing your search term or switching back to all categories.</p>
+        <button type="button" id="emptyResetBtn" class="btn btn--primary btn--sm">Show All {PRODUCTS.length} Products</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('productSearch') as HTMLInputElement | null;
+  const subSelect = document.getElementById('subCategorySelect') as HTMLSelectElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#productGrid .product-card'));
+  const countEl = document.getElementById('resultsCount');
+  const resetBtn = document.getElementById('resetFiltersBtn') as HTMLButtonElement | null;
+  const emptyResetBtn = document.getElementById('emptyResetBtn') as HTMLButtonElement | null;
+  const emptyState = document.getElementById('emptyState');
+
+  let activeCat = 'all';
+
+  function applyFilters(): void {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const subCat = subSelect?.value || 'all';
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const catMatch = activeCat === 'all' || card.dataset.category === activeCat;
+      const subMatch = subCat === 'all' || card.dataset.subcategory === subCat;
+      const searchMatch = !query || (card.dataset.search || '').includes(query);
+
+      const show = catMatch && subMatch && searchMatch;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = `Showing ${visible} of ${cards.length} products`;
+    }
+    if (emptyState) {
+      emptyState.hidden = visible > 0;
+    }
+    if (resetBtn) {
+      resetBtn.hidden = activeCat === 'all' && subCat === 'all' && !query;
+    }
+  }
+
+  function setCategory(cat: string): void {
+    activeCat = cat;
+    chips.forEach((chip) => {
+      const active = chip.dataset.filter === cat;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    applyFilters();
+  }
+
+  function resetAll(): void {
+    if (searchInput) searchInput.value = '';
+    if (subSelect) subSelect.value = 'all';
+    setCategory('all');
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      setCategory(chip.dataset.filter || 'all');
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+  subSelect?.addEventListener('change', applyFilters);
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+
+  const initialCat = new URLSearchParams(window.location.search).get('category');
+  if (initialCat && chips.some((c) => c.dataset.filter === initialCat)) {
+    setCategory(initialCat);
+  }
+</script>
+
+<style>
+  .catalogue-controls {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0.85rem;
+  }
+  @media (max-width: 760px) {
+    .search-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input-wrap :global(svg) {
+    position: absolute;
+    left: 0.9rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input-wrap input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 1rem 0.65rem 2.65rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+  }
+  .subcat-wrap select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    background-color: #ffffff;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter-chip {
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-alt);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-chip:hover {
+    border-color: var(--brand-mid);
+    color: var(--brand-primary);
+  }
+  .filter-chip.is-active {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #ffffff;
+  }
+  .results-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .empty-state p {
+    margin-bottom: 1.25rem;
+  }
+</style>

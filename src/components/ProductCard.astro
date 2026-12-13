@@ -1,0 +1,173 @@
+---
+import type { Product } from '../data/products';
+import { buildWhatsAppUrl } from '../data/company';
+import Icon from './Icon.astro';
+
+export interface Props {
+  product: Product;
+  eager?: boolean;
+}
+
+const { product, eager = false } = Astro.props;
+const waLink = buildWhatsAppUrl(
+  `Hello Drona Adhesives team, I would like a quote and Technical Data Sheet for ${product.name} (${product.packaging}).`
+);
+---
+
+<article
+  class="product-card"
+  data-category={product.category}
+  data-subcategory={product.subCategory}
+  data-name={product.name.toLowerCase()}
+  data-code={(product.productCode || '').toLowerCase()}
+  data-search={`${product.name} ${product.productCode || ''} ${product.categoryLabel} ${product.subCategory} ${product.variant} ${product.packaging} ${product.applicationDetail} ${product.description}`.toLowerCase()}
+>
+  <a href={`/products/${product.slug}/`} class="product-card__media">
+    <img
+      src={product.imageSmall}
+      srcset={`${product.imageSmall} 480w, ${product.image} 960w`}
+      sizes="(max-width: 680px) 92vw, (max-width: 1024px) 44vw, 300px"
+      alt={product.imageAlt}
+      width="480"
+      height="480"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      <span class="badge badge--brand">{product.categoryLabel}</span>
+      <span class="pack-pill">{product.packaging}</span>
+    </div>
+
+    <h3 class="product-card__title">
+      <a href={`/products/${product.slug}/`}>{product.name}</a>
+    </h3>
+
+    {product.productCode && (
+      <p class="product-card__code">Code: <strong>{product.productCode}</strong> · {product.variant}</p>
+    )}
+    {!product.productCode && (
+      <p class="product-card__code">Shade / Variant: <strong>{product.variant}</strong></p>
+    )}
+
+    <p class="product-card__desc">{product.description}</p>
+
+    <div class="product-card__app">
+      <span>Recommended use:</span> {product.applicationShort}
+    </div>
+
+    <div class="product-card__actions">
+      <a href={`/products/${product.slug}/`} class="btn btn--brand btn--sm">
+        View Details <Icon name="arrow-right" size={15} />
+      </a>
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--outline btn--sm"
+        aria-label={`WhatsApp enquiry for ${product.name}`}
+      >
+        <Icon name="whatsapp" size={15} /> Quote
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .product-card:hover {
+    border-color: var(--brand-mid);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .product-card__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, #f8fafd 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .product-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+  .product-card:hover .product-card__media img {
+    transform: scale(1.03);
+  }
+  .product-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem;
+    gap: 0.55rem;
+  }
+  .product-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .pack-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .product-card__title {
+    font-size: 1.28rem;
+    margin: 0.15rem 0 0;
+  }
+  .product-card__title a {
+    color: var(--ink);
+  }
+  .product-card__title a:hover {
+    color: var(--brand-mid);
+  }
+  .product-card__code {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .product-card__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--body);
+    line-height: 1.5;
+  }
+  .product-card__app {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+  .product-card__app span {
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .product-card__actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+</style>

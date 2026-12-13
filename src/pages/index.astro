@@ -1,0 +1,769 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProductViewer3D from '../components/ProductViewer3D.astro';
+import Icon from '../components/Icon.astro';
+import { COMPANY, buildWhatsAppUrl } from '../data/company';
+import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
+import { APPLICATIONS } from '../data/applications';
+import { MODELS_3D } from '../data/models3d';
+
+const featuredProducts = PRODUCTS.filter((p) => p.featured);
+const heroSwitchModels = [
+  MODELS_3D[0], // Type-2 Grey
+  MODELS_3D[1], // Type-3 White
+  MODELS_3D[5], // Type-5 Epoxy Grout Kit
+  MODELS_3D[4], // AAC Block Adhesive
+];
+
+const scrollStorySteps = [
+  {
+    code: '01',
+    title: 'Polymer-Modified Formulation Matrix',
+    subtitle: 'Type-1 to Type-4 Tile & Stone Systems',
+    body: 'Cement-based thin-bed and thick-bed adhesives manufactured in Mundka, New Delhi for residential and commercial wall and floor installations.',
+  },
+  {
+    code: '02',
+    title: 'Sculpted Woven Polypropylene Packaging',
+    subtitle: '20 kg & 25 kg Site-Ready Moisture Protection',
+    body: 'Consistent batch weight and durable industrial bag construction engineered for safe warehouse stacking and pan-India freight dispatch.',
+  },
+  {
+    code: '03',
+    title: 'Verified Corporate & ISO 9001:2015 Traceability',
+    subtitle: 'Certificate No. KDACQ202511060 · CIN U24100DL2010PTC208183',
+    body: 'Every COLMET bag carries clear manufacturer identification from Drona Adhesives Private Limited, with products formulated in accordance with BIS IS 15477:2019.',
+  },
+  {
+    code: '04',
+    title: 'Integrated 19-SKU Construction System',
+    subtitle: 'Adhesives, Epoxy Grouts, Primers & Waterproofing',
+    body: 'Pair Type 1–4 tile adhesives with Back Tile Primer XD-P15, Type-5 Epoxy Grout XDR300R2T, and SBR Latex WP-111 for complete system compatibility.',
+  },
+];
+---
+
+<BaseLayout
+  title="Tile Adhesive Manufacturer in Delhi, India | Drona Adhesives Private Limited — COLMET 3D"
+  description="Interactive 3D showcase for Drona Adhesives Private Limited (COLMET brand): ISO 9001:2015 certified manufacturer of tile adhesives, marble adhesives, epoxy grouts, and waterproofing chemicals in Mundka, New Delhi."
+  canonicalPath="/"
+>
+  <!-- 1. Interactive WebGL 3D Hero -->
+  <section class="hero-3d">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-3d__layout">
+      <div class="hero-3d__copy">
+        <div class="hero-badges">
+          <span class="badge badge--accent">ISO 9001:2015 Certified</span>
+          <span class="badge badge--brand">Formulated per BIS IS 15477:2019</span>
+        </div>
+
+        <h1>
+          Industrial <span class="text-accent">Tile Adhesives</span> &amp; Construction Chemistry
+        </h1>
+
+        <p class="hero-lead">
+          Manufactured in Mundka, New Delhi by <strong>{COMPANY.legalName}</strong> under the registered{' '}
+          <strong>{COMPANY.brand}&reg;</strong> brand. Inspect our polymer-modified adhesives, epoxy grouts, and
+          waterproofing systems in real-time 3D.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#showcase-3d" class="btn btn--primary">
+            Inspect 3D Models <Icon name="layers" size={17} />
+          </a>
+          <a href="/products/" class="btn btn--outline-light">
+            Explore {PRODUCTS.length} Products <Icon name="arrow-right" size={17} />
+          </a>
+          <a
+            href={buildWhatsAppUrl('Hello Drona Adhesives team, I need product pricing and TDS information for COLMET.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+          >
+            <Icon name="whatsapp" size={17} /> WhatsApp Sales
+          </a>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Manufacturing Base</dt>
+            <dd>Mundka, New Delhi</dd>
+          </div>
+          <div>
+            <dt>Verified Portfolio</dt>
+            <dd>{PRODUCTS.length} COLMET SKUs</dd>
+          </div>
+          <div>
+            <dt>Quality Standard</dt>
+            <dd>ISO 9001:2015 (KVQA)</dd>
+          </div>
+          <div>
+            <dt>Incorporated</dt>
+            <dd>2010 (CIN Verified)</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-3d__stage-col">
+        <div class="hero-stage-card" id="hero3dStage" data-mode="3d">
+          <div class="hero-stage-hud">
+            <span class="hud-pill">Interactive WebGL · Move Cursor or Drag</span>
+            <span class="hud-sku" id="heroActiveModelMeta">20 kg bag · Tile Adhesives</span>
+          </div>
+
+          <div class="hero-canvas-wrap">
+            <canvas
+              id="hero3dCanvas"
+              aria-label="Interactive 3D COLMET packaging showcase"
+            ></canvas>
+
+            <div class="hero-2d-fallback" id="hero2dFallback">
+              <img
+                id="hero2dImg"
+                src={heroSwitchModels[0].fallbackImage}
+                alt={heroSwitchModels[0].fallbackAlt}
+                width="460"
+                height="460"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="hero-stage-footer">
+            <strong id="heroActiveModelTitle">{heroSwitchModels[0].name}</strong>
+            <div class="hero-switcher" role="group" aria-label="Switch Hero 3D Packaging">
+              {heroSwitchModels.map((m, idx) => (
+                <button
+                  type="button"
+                  class:list={['hero-switch-pill', { 'is-active': idx === 0 }]}
+                  data-hero-model={m.modelPath}
+                  data-title={m.name}
+                  data-meta={`${m.packaging} · ${m.categoryLabel}`}
+                  data-fallback={m.fallbackImage}
+                >
+                  {m.shortLabel}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GSAP Scroll-Controlled 3D Engineering Story -->
+  <section class="section scroll-story-section" id="scroll3dSection">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">360&deg; Scroll Choreography</span>
+        <h2>Inside the COLMET Packaging &amp; Manufacturing Standard</h2>
+        <p>
+          Scroll through the engineering layers below to rotate the 3D adhesive bag from its front specification label
+          to its verified Drona Adhesives corporate imprint.
+        </p>
+      </div>
+
+      <div class="scroll-story-grid">
+        <div class="scroll-stage-sticky">
+          <div class="scroll-stage-frame" id="scroll3dStage" data-mode="3d">
+            <div class="scroll-stage-hud">
+              <span class="badge badge--brand" id="scrollStageBadge">Front Label · IS 15477:2019 &amp; Type-2 Grey</span>
+            </div>
+            <canvas id="scroll3dCanvas" aria-label="Scroll-animated 3D COLMET Type-2 Grey Bag"></canvas>
+            <div class="scroll-2d-fallback">
+              <img
+                src="/assets/images/products/colmet-tile-adhesive-type-2-grey.webp"
+                alt="Colmet Tile Adhesive Type-2 Grey 20 kg bag"
+                width="480"
+                height="480"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="story-steps-col">
+          {scrollStorySteps.map((step, i) => (
+            <article class:list={['card story-step', { 'is-active': i === 0 }]} data-step-index={i}>
+              <div class="story-step__head">
+                <span class="step-num">{step.code}</span>
+                <span class="step-sub">{step.subtitle}</span>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive 3D Product Showcase (Reusable Viewer) -->
+  <section class="section section--alt" id="showcase-3d">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="kicker">Interactive 3D Laboratory</span>
+          <h2>Inspect COLMET Bags &amp; Epoxy Buckets in 3D</h2>
+          <p>
+            Lazy-loaded glTF/GLB packaging models with OrbitControls drag rotation, zoom limits, view reset, and
+            instant 2D fallback mode.
+          </p>
+        </div>
+        <a href="/products/" class="btn btn--brand">View All {PRODUCTS.length} Products</a>
+      </div>
+
+      <ProductViewer3D initialSlug="colmet-tile-adhesive-type-2-grey" />
+    </div>
+  </section>
+
+  <!-- 4. Core Product Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="kicker">Product Architecture</span>
+          <h2>Four Core COLMET Solution Lines</h2>
+          <p>Formulations spanning 250 gm waterproofing repair bottles to 25 kg masonry and flooring bags.</p>
+        </div>
+        <a href="/products/" class="btn btn--outline">Open Filterable Catalogue</a>
+      </div>
+
+      <div class="grid grid--4">
+        {PRODUCT_CATEGORIES.map((cat) => (
+          <a href={`/products/?category=${cat.id}`} class="card cat-card">
+            <div class="cat-card__top">
+              <span class="badge badge--brand">{cat.count} Products</span>
+              <Icon name="layers" size={20} />
+            </div>
+            <h3>{cat.label}</h3>
+            <p>{cat.description}</p>
+            <span class="cat-card__link">
+              Browse {cat.label} <Icon name="arrow-right" size={15} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Featured Formulations -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="kicker">Verified Catalogue Highlights</span>
+          <h2>High-Demand COLMET Formulations</h2>
+          <p>Authentic product packaging, verified specifications, and direct technical data sheet enquiry.</p>
+        </div>
+        <a href="/products/" class="btn btn--brand">Search All {PRODUCTS.length} Products</a>
+      </div>
+
+      <div class="grid grid--3">
+        {featuredProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Construction Applications -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <div>
+          <span class="kicker">Application Systems</span>
+          <h2>Solutions Matched to Construction Substrates</h2>
+          <p>Select the appropriate COLMET adhesive, grout, or waterproofing system for your site requirements.</p>
+        </div>
+        <a href="/applications/" class="btn btn--outline-light">Explore All Applications</a>
+      </div>
+
+      <div class="grid grid--3">
+        {APPLICATIONS.slice(0, 6).map((app) => (
+          <article class="app-dark-card">
+            <span class="app-sub">{app.subtitle}</span>
+            <h3>{app.title}</h3>
+            <p>{app.summary}</p>
+            <div class="app-tags">
+              {app.substrates.map((s) => (
+                <span>{s}</span>
+              ))}
+            </div>
+            <a href={`/applications/#${app.id}`} class="app-link">
+              View System Products <Icon name="arrow-right" size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. B2B Partnerships & Direct Contact Conversion -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        <div class="card support-card">
+          <div class="support-icon"><Icon name="building" size={24} /></div>
+          <h3>Architects &amp; Developers</h3>
+          <p>Request Technical Data Sheets (TDS), ISO 9001:2015 documentation, and system recommendations for tenders.</p>
+          <a href="/contact/?type=Technical#enquiry-form" class="btn btn--outline btn--sm">Request TDS Support</a>
+        </div>
+
+        <div class="card support-card">
+          <div class="support-icon"><Icon name="truck" size={24} /></div>
+          <h3>Dealers &amp; Distributors</h3>
+          <p>Partner directly with Drona Adhesives Private Limited to stock the 19-SKU COLMET adhesive and chemical range.</p>
+          <a href="/dealers/" class="btn btn--primary btn--sm">Apply for Dealership</a>
+        </div>
+
+        <div class="card support-card">
+          <div class="support-icon"><Icon name="phone" size={24} /></div>
+          <h3>Direct Factory Desk</h3>
+          <p>
+            Speak with our Mundka, New Delhi facility on <strong>{COMPANY.phones[0].display}</strong> or email{' '}
+            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
+          </p>
+          <a href="/contact/#enquiry-form" class="btn btn--brand btn--sm">Contact Sales Desk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initHero3DStage, initScroll3DStory } from '../scripts/hero-3d.ts';
+  initHero3DStage();
+  initScroll3DStory();
+</script>
+
+<style>
+  /* 3D Hero */
+  .hero-3d {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 75% 28%, rgba(36, 57, 143, 0.52), transparent 55%),
+      linear-gradient(150deg, #060b1d 0%, #0d183b 52%, #16265f 100%);
+    color: #e2e8f0;
+    padding-block: clamp(2.5rem, 5vw, 4.25rem);
+    border-bottom: 4px solid var(--accent);
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .hero-3d__layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+  @media (max-width: 1024px) {
+    .hero-3d__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .hero-3d h1 {
+    color: #ffffff;
+    font-size: clamp(2.4rem, 4.9vw, 3.95rem);
+    margin-bottom: 1rem;
+  }
+  .text-accent {
+    color: #fb923c;
+  }
+  .hero-lead {
+    font-size: 1.07rem;
+    color: #cbd5e1;
+    max-width: 580px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-lead strong {
+    color: #ffffff;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.85rem;
+  }
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin: 0;
+  }
+  @media (max-width: 680px) {
+    .hero-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .hero-facts dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    margin-bottom: 0.2rem;
+  }
+  .hero-facts dd {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .hero-stage-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(11, 19, 50, 0.55) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-stage-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .hud-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fb923c;
+    background: rgba(232, 100, 28, 0.14);
+    border: 1px solid rgba(232, 100, 28, 0.35);
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+  .hud-sku {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+  .hero-canvas-wrap {
+    position: relative;
+    height: clamp(320px, 38vw, 430px);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .hero-stage-card.is-dragging .hero-canvas-wrap {
+    cursor: grabbing;
+  }
+  #hero3dCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+  }
+  .hero-2d-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    transition: opacity 0.35s ease;
+  }
+  .hero-2d-fallback.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero-2d-fallback img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  [data-mode='fallback'] #hero3dCanvas {
+    display: none;
+  }
+  [data-mode='fallback'] .hero-2d-fallback {
+    opacity: 1 !important;
+  }
+  .hero-stage-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .hero-stage-footer strong {
+    color: #ffffff;
+    font-size: 0.95rem;
+  }
+  .hero-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .hero-switch-pill {
+    min-height: 36px;
+    padding: 0.3rem 0.72rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hero-switch-pill:hover {
+    border-color: #fb923c;
+    color: #ffffff;
+  }
+  .hero-switch-pill.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Scroll-Controlled 3D Engineering Story */
+  #scroll3dSection,
+  #showcase-3d {
+    scroll-margin-top: 96px;
+  }
+  .scroll-story-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .scroll-story-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .scroll-stage-sticky {
+    position: sticky;
+    top: 96px;
+  }
+  @media (max-width: 900px) {
+    .scroll-stage-sticky {
+      position: relative;
+      top: 0;
+    }
+  }
+  .scroll-stage-frame {
+    position: relative;
+    height: clamp(320px, 40vw, 480px);
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eaf0f8 72%, #d6e0ef 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .scroll-stage-hud {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 4;
+  }
+  #scroll3dCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .scroll-2d-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .scroll-2d-fallback img {
+    max-height: 85%;
+    width: auto;
+    object-fit: contain;
+  }
+  [data-ready='true'] .scroll-2d-fallback {
+    display: none;
+  }
+  [data-mode='fallback'] #scroll3dCanvas {
+    display: none;
+  }
+
+  .story-steps-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+  .story-step {
+    padding: 1.5rem;
+    border-left: 4px solid var(--border-strong);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .story-step.is-active {
+    border-left-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    background-color: #ffffff;
+  }
+  .story-step__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .step-sub {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-primary);
+  }
+  .story-step h3 {
+    margin-bottom: 0.45rem;
+  }
+  .story-step p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  /* Shared section card styles */
+  .cat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: inherit;
+  }
+  .cat-card:hover {
+    border-color: var(--brand-mid);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .cat-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--brand-mid);
+  }
+  .cat-card h3 {
+    margin: 0;
+  }
+  .cat-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--body);
+    flex: 1;
+  }
+  .cat-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--brand-mid);
+    margin-top: 0.35rem;
+  }
+
+  .app-dark-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .app-sub {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fb923c;
+  }
+  .app-dark-card h3 {
+    margin: 0;
+    color: #ffffff;
+  }
+  .app-dark-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    flex: 1;
+  }
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+  .app-tags span {
+    font-size: 0.74rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+  }
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fb923c;
+    margin-top: 0.4rem;
+  }
+  .app-link:hover {
+    color: #ffffff;
+  }
+
+  .support-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .support-icon {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-tint);
+    color: var(--brand-primary);
+  }
+  .support-card h3 {
+    margin: 0;
+  }
+  .support-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--body);
+    flex: 1;
+  }
+</style>

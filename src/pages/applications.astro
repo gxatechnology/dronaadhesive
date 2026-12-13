@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { APPLICATIONS } from '../data/applications';
+import { getProductBySlug, type Product } from '../data/products';
+
+const appsWithProducts = APPLICATIONS.map((app) => ({
+  ...app,
+  products: app.recommendedSlugs
+    .map((slug) => getProductBySlug(slug))
+    .filter((p): p is Product => Boolean(p)),
+}));
+---
+
+<BaseLayout
+  title="Construction Applications & Solutions | COLMET — Drona Adhesives"
+  description="Explore COLMET solutions for residential tile fixing, commercial flooring, wall tiles, natural marble & stone, exterior facades, waterproofing, and AAC block construction."
+  canonicalPath="/applications/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Applications & Solutions' }]} dark />
+      <span class="kicker">System Recommendations</span>
+      <h1>Applications &amp; Construction Solutions</h1>
+      <p>
+        Match real site conditions and substrates with verified COLMET polymer-modified adhesives, epoxy grouts,
+        primers, and waterproofing products.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container app-list">
+      {appsWithProducts.map((app, index) => (
+          <article class="card app-block" id={app.id}>
+            <div class="app-block__info">
+              <span class="kicker">Application 0{index + 1} · {app.subtitle}</span>
+              <h2>{app.title}</h2>
+              <p>{app.summary}</p>
+              <div class="substrate-pills">
+                {app.substrates.map((sub) => (
+                  <span class="badge badge--brand">{sub}</span>
+                ))}
+              </div>
+              <div class="app-block__cta">
+                <a
+                  href={`/contact/?product=${encodeURIComponent(app.products[0]?.name || 'General COLMET Range')}&type=Specification#enquiry-form`}
+                  class="btn btn--primary btn--sm"
+                >
+                  Request System Guidance
+                </a>
+              </div>
+            </div>
+
+            <div class="app-block__products">
+              <h3>Recommended COLMET Products</h3>
+              <div class="mini-prod-list">
+                {app.products.map((prod) => (
+                  <a href={`/products/${prod.slug}/`} class="mini-prod-card">
+                    <img
+                      src={prod.imageSmall}
+                      alt={prod.imageAlt}
+                      width="72"
+                      height="72"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div>
+                      <strong>{prod.name}</strong>
+                      <span>{prod.packaging} · {prod.applicationShort}</span>
+                    </div>
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .app-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .app-block {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2rem;
+    align-items: start;
+    scroll-margin-top: 96px;
+  }
+  @media (max-width: 900px) {
+    .app-block {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .substrate-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+  }
+  .app-block__products h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mini-prod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .mini-prod-card {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-alt);
+    color: var(--ink);
+  }
+  .mini-prod-card:hover {
+    border-color: var(--brand-mid);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+  }
+  .mini-prod-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+  }
+  .mini-prod-card strong {
+    display: block;
+    font-size: 0.94rem;
+  }
+  .mini-prod-card span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>

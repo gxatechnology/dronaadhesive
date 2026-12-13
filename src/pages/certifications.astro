@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { COMPANY } from '../data/company';
+
+const verifiedCerts = COMPANY.certifications.filter((c) => c.verified);
+const pendingCerts = COMPANY.certifications.filter((c) => !c.verified);
+---
+
+<BaseLayout
+  title="Quality & Certifications | ISO 9001:2015 & Corporate Records — Drona Adhesives"
+  description="Inspect verified ISO 9001:2015 certification, Certificate of Incorporation, COLMET trademark registration, and standards compliance information for Drona Adhesives Private Limited."
+  canonicalPath="/certifications/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Quality & Certifications' }]} dark />
+      <span class="kicker">Quality Assurance &amp; Governance</span>
+      <h1>Quality, Certifications &amp; Legal Registrations</h1>
+      <p>
+        Transparent presentation of verified corporate, trademark, and ISO 9001:2015 documents alongside standards and
+        institutional credentials.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Published &amp; Document-Verified</span>
+        <h2>Official Certificates on Record</h2>
+        <p>Every document below is published directly from {COMPANY.legalName} official registration records.</p>
+      </div>
+
+      <div class="grid grid--3">
+        {verifiedCerts.map((cert) => (
+          <article class="card cert-card">
+            {cert.image && (
+              <div class="cert-img-wrap">
+                <img
+                  src={cert.image}
+                  alt={cert.imageAlt || cert.title}
+                  width="510"
+                  height="715"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="cert-body">
+              <span class="badge badge--verified"><Icon name="check" size={14} /> Document Verified</span>
+              <h3>{cert.title}</h3>
+              <p class="cert-ref">{cert.reference}</p>
+              <p class="cert-issuer">{cert.issuer}</p>
+              <p class="cert-valid">{cert.validInfo}</p>
+              <p class="cert-scope">{cert.scope}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Client-Stated Standards &amp; Approvals</span>
+        <h2>Additional Standards &amp; Institutional Claims</h2>
+        <p>
+          In line with our strict accuracy policy, statements published by the client without an accompanying scanned
+          approval letter on the public website are clearly identified below.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        {pendingCerts.map((item) => (
+          <article class="card claim-card">
+            <span class="badge badge--pending">Supporting Document Available on Request</span>
+            <h3>{item.title}</h3>
+            <p><strong>Reference:</strong> {item.reference}</p>
+            <p>{item.scope}</p>
+            <p class="claim-note">{item.verificationNote}</p>
+            <a href="/contact/?type=Technical#enquiry-form" class="btn btn--outline btn--sm">
+              Request Verification Copy
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .cert-img-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-alt);
+    padding: 0.5rem;
+    aspect-ratio: 1020 / 1430;
+    overflow: hidden;
+  }
+  .cert-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .cert-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .cert-body h3 {
+    margin: 0.35rem 0 0;
+  }
+  .cert-ref {
+    margin: 0;
+    font-weight: 700;
+    color: var(--brand-primary);
+    font-size: 0.9rem;
+  }
+  .cert-issuer,
+  .cert-valid,
+  .cert-scope {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--body);
+  }
+  .cert-valid {
+    color: var(--muted);
+  }
+  .claim-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .claim-card h3,
+  .claim-card p {
+    margin: 0;
+  }
+  .claim-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0.65rem 0.85rem;
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-sm);
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { COMPANY } from '../data/company';
+---
+
+<BaseLayout
+  title="Industries We Serve | Architects, Contractors, Developers & Dealers — COLMET"
+  description="Drona Adhesives Private Limited supplies COLMET tile adhesives and construction chemicals to contractors, architects, builders, developers, masons, and material dealers across India."
+  canonicalPath="/industries/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Industries We Serve' }]} dark />
+      <span class="kicker">Stakeholders &amp; Sectors</span>
+      <h1>Industries &amp; Professionals We Serve</h1>
+      <p>
+        From Delhi NCR to pan-India construction sites, COLMET supports technical specifiers, contractors, real estate
+        developers, and trade partners.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {COMPANY.audiences.map((aud) => (
+          <article class="card aud-card">
+            <div class="aud-card__icon">
+              <Icon name="building" size={22} />
+            </div>
+            <h2>{aud.title}</h2>
+            <p>{aud.summary}</p>
+            <div class="aud-card__focus">
+              <strong>Key COLMET Lines:</strong>
+              <span>{aud.recommendedFocus}</span>
+            </div>
+            <a
+              href={aud.slug === 'dealers' ? '/dealers/' : '/contact/#enquiry-form'}
+              class="btn btn--outline btn--sm"
+            >
+              {aud.slug === 'dealers' ? 'Dealer Application' : 'Discuss Requirements'}
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .aud-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .aud-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-tint);
+    color: var(--brand-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aud-card h2 {
+    font-size: 1.45rem;
+    margin: 0;
+  }
+  .aud-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+  .aud-card__focus {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+  }
+  .aud-card__focus strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .aud-card__focus span {
+    color: var(--muted);
+  }
+</style>

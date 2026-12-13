@@ -1,0 +1,364 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { COMPANY, buildWhatsAppUrl } from '../../data/company';
+import { PRODUCTS, getRelatedProducts, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const related = getRelatedProducts(product, 3);
+
+const siteOrigin = 'https://www.dronaadhesive.com';
+const productPath = `/products/${product.slug}/`;
+const waQuoteUrl = buildWhatsAppUrl(
+  `Hello Drona Adhesives team, please share pricing and availability for ${product.name} (${product.packaging}).`
+);
+const waTdsUrl = buildWhatsAppUrl(
+  `Hello Drona Adhesives team, please share the Technical Data Sheet (TDS) for ${product.name}.`
+);
+const quoteFormUrl = `/contact/?product=${encodeURIComponent(product.name)}&type=Quote#enquiry-form`;
+const tdsFormUrl = `/contact/?product=${encodeURIComponent(product.name)}&type=Technical#enquiry-form`;
+
+const productSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${siteOrigin}/products/` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${siteOrigin}${productPath}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: `${siteOrigin}${product.image}`,
+    description: product.description,
+    brand: { '@type': 'Brand', name: COMPANY.brand },
+    manufacturer: { '@type': 'Organization', name: COMPANY.legalName },
+    category: product.categoryLabel,
+    ...(product.productCode ? { sku: product.productCode, mpn: product.productCode } : {}),
+  },
+];
+---
+
+<BaseLayout
+  title={`${product.name} | COLMET — Drona Adhesives Private Limited`}
+  description={`${product.name} (${product.packaging}) by Drona Adhesives Private Limited. ${product.description} Application: ${product.applicationDetail}.`}
+  canonicalPath={productPath}
+  ogImage={product.image}
+  schema={productSchema}
+>
+  <section class="product-hero-band">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Products', href: '/products/' },
+          { label: product.categoryLabel, href: `/products/?category=${product.category}` },
+          { label: product.name },
+        ]}
+      />
+
+      <div class="product-detail-grid">
+        <div class="product-media-panel">
+          <img
+            src={product.image}
+            srcset={`${product.imageSmall} 480w, ${product.image} 960w`}
+            sizes="(max-width: 900px) 92vw, 480px"
+            alt={product.imageAlt}
+            width="960"
+            height="960"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="product-summary-panel">
+          <div class="product-badges">
+            <span class="badge badge--brand">{product.categoryLabel}</span>
+            <span class="badge badge--accent">{product.packaging}</span>
+            {product.productCode && <span class="badge badge--verified">Code: {product.productCode}</span>}
+          </div>
+
+          <h1>{product.name}</h1>
+          <p class="product-lead">{product.description}</p>
+
+          <div class="app-highlight">
+            <strong>Recommended Application:</strong>
+            <span>{product.applicationDetail}</span>
+          </div>
+
+          <div class="product-cta-group">
+            <a href={quoteFormUrl} class="btn btn--primary">
+              Request Price Quote <Icon name="arrow-right" size={17} />
+            </a>
+            <a
+              href={waQuoteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp"
+            >
+              <Icon name="whatsapp" size={17} /> WhatsApp Enquiry
+            </a>
+            <a href={tdsFormUrl} class="btn btn--outline">
+              <Icon name="file-text" size={17} /> Request Technical Data Sheet
+            </a>
+          </div>
+
+          <div class="support-strip">
+            <span>Direct Sales Desk: <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a></span>
+            <span>·</span>
+            <span>Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container specs-layout">
+      <div>
+        <span class="kicker">Verified Product Information</span>
+        <h2>Key Features &amp; Benefits</h2>
+        <ul class="feature-list">
+          {product.features.map((feat) => (
+            <li>
+              <Icon name="check" size={18} />
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 class="mt-lg">Verified Product Attributes</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <tbody>
+              {product.verifiedSpecs.map((row) => (
+                <tr>
+                  <th>{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="card tds-panel">
+        <div class="tds-panel__icon">
+          <Icon name="file-text" size={26} />
+        </div>
+        <h3>Technical Data Sheet (TDS)</h3>
+        <p>
+          Full laboratory performance metrics (open time, adjustability, tensile adhesion, coverage per m&sup2;, water
+          mixing ratio, and shelf life) are supplied directly by our technical team on request to ensure you receive
+          the latest approved revision for <strong>{product.name}</strong>.
+        </p>
+        <div class="tds-actions">
+          <a href={tdsFormUrl} class="btn btn--brand">Request Technical Data Sheet</a>
+          <a
+            href={waTdsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            <Icon name="whatsapp" size={16} /> Request TDS on WhatsApp
+          </a>
+        </div>
+        <p class="tds-note">
+          Manufactured by {COMPANY.legalName} ({COMPANY.isoStandard} Cert. {COMPANY.isoCertificateNo}).
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="kicker">Related Systems</span>
+            <h2>Other Products in {product.categoryLabel}</h2>
+          </div>
+          <a href={`/products/?category=${product.category}`} class="btn btn--outline">View Category</a>
+        </div>
+
+        <div class="grid grid--3">
+          {related.map((item) => (
+            <ProductCard product={item} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .product-hero-band {
+    background-color: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+  }
+  .product-detail-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .product-detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .product-media-panel {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-media-panel img {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+  .product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+  .product-summary-panel h1 {
+    margin-bottom: 0.75rem;
+  }
+  .product-lead {
+    font-size: 1.075rem;
+    color: var(--body);
+    margin-bottom: 1.25rem;
+  }
+  .app-highlight {
+    background-color: #ffffff;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.1rem;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+  .app-highlight strong {
+    display: block;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .app-highlight span {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .product-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .support-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .support-strip a {
+    font-weight: 600;
+  }
+
+  .specs-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .specs-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .feature-list li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: var(--accent);
+  }
+  .mt-lg {
+    margin-top: 2.25rem;
+  }
+  .tds-panel {
+    background: linear-gradient(180deg, var(--brand-tint) 0%, #ffffff 100%);
+    border-color: #c7d4f2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .tds-panel__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tds-panel h3,
+  .tds-panel p {
+    margin: 0;
+  }
+  .tds-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+  }
+  .tds-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,86 @@
+{
+  "legalName": "Drona Adhesives Private Limited",
+  "alternateLegalName": "Drona Adhesives (P) Ltd.",
+  "brandName": "COLMET",
+  "fullBrandProductLine": "Colmet Tile Adhesive",
+  "cin": {
+    "value": "U24100DL2010PTC208183",
+    "incorporationDate": "2010-09-13",
+    "source": "https://www.dronaadhesive.com/images/certifications/certifications-2.webp",
+    "verificationStatus": "Verified from Certificate of Incorporation image on live site"
+  },
+  "trademark": {
+    "brand": "COLMET",
+    "tradeMarkNumber": "2021980",
+    "class": "1",
+    "proprietor": "VINOD LATA, Trading as : DRONA ADHESIVES PVT. LTD.",
+    "applicationDate": "2010-09-13",
+    "sealedDate": "2012-03-15",
+    "source": "https://www.dronaadhesive.com/images/certifications/certifications-3.webp",
+    "verificationStatus": "Verified from Trade Mark Registration Certificate image on live site"
+  },
+  "isoCertification": {
+    "standard": "ISO 9001:2015",
+    "registrar": "KVQA Certification Services Pvt. Ltd.",
+    "certificateNumber": "KDACQ202511060",
+    "issueDate": "2025-11-17",
+    "validUntil": "2028-11-16",
+    "scope": "Manufacture and Supply of Tiles Adhesives and Build Care Solution",
+    "source": "https://www.dronaadhesive.com/images/certifications/certifications-iso.webp",
+    "verificationStatus": "Verified from ISO certificate image on live site"
+  },
+  "otherClaims": [
+    {
+      "claim": "CPWD Approved (Central Public Works Department)",
+      "alsoMentioned": ["PWD", "CPWD", "NDMC"],
+      "source": "https://www.dronaadhesive.com/certifications.html",
+      "verificationStatus": "Claimed in website text; supporting approval letter/document image NOT published on site (requires client verification)"
+    },
+    {
+      "claim": "Manufactured in accordance with BIS – IS 15477:2019",
+      "source": "https://www.dronaadhesive.com/about.html",
+      "verificationStatus": "Claimed in website text; formal BIS test report/certificate NOT published on site (requires client verification)"
+    }
+  ],
+  "addresses": {
+    "primaryOperationalAddress": {
+      "text": "Plot No. 648/1, Kh. No. 648/1, Gali No. 1, Saini Vihar, Mundka, South West Delhi - 110041, India",
+      "sources": [
+        "https://www.dronaadhesive.com/contact.html",
+        "https://www.dronaadhesive.com/ (footer)",
+        "https://www.dronaadhesive.com/images/certifications/certifications-iso.webp"
+      ]
+    },
+    "registeredDocumentAddress": {
+      "text": "New Plot at Khasra No. 648/2, Pole No. 17, Gali No. 1, Vill. Mundka, New Delhi - 110041, India",
+      "sources": [
+        "https://www.dronaadhesive.com/index.html (JSON-LD)",
+        "https://www.dronaadhesive.com/images/certifications/certifications-2.webp",
+        "https://www.dronaadhesive.com/images/certifications/certifications-3.webp"
+      ]
+    },
+    "manufacturingLocation": "Mundka, New Delhi, India",
+    "coordinates": {
+      "lat": 28.6808513,
+      "lng": 77.0341652,
+      "source": "Google Maps embed iframe on contact.html & index.html"
+    }
+  },
+  "contact": {
+    "primaryPhone": "+91 9818437138",
+    "secondaryPhone": "+91 9818347236",
+    "email": "dronaadhesive011@gmail.com",
+    "website": "https://www.dronaadhesive.com",
+    "whatsappNumber": "+91 9818437138",
+    "socialLinks": []
+  },
+  "audiences": [
+    "Architects & Designers",
+    "Builders & Real Estate Developers",
+    "Construction Contractors",
+    "Masons & Applicators",
+    "Building Material Dealers & Distributors",
+    "Government / Institutional Procurement (PWD, CPWD, NDMC - per site text)"
+  ],
+  "overviewVerbatim": "Drona Adhesives Private Limited is an Indian manufacturer and supplier of tile adhesives, marble fixing adhesives and construction chemicals, working with architects, developers, contractors, masons and dealers across India."
+}

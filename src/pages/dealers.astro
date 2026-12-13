@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { COMPANY, buildWhatsAppUrl } from '../data/company';
+---
+
+<BaseLayout
+  title="Dealer & Distributor Enquiry | Partner with COLMET — Drona Adhesives"
+  description="Apply to become an authorized dealer or regional distributor for COLMET tile adhesives, epoxy grouts, marble adhesives, and construction chemicals manufactured by Drona Adhesives Private Limited."
+  canonicalPath="/dealers/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Dealer & Distributor Enquiry' }]} dark />
+      <span class="kicker">Trade Partnership Network</span>
+      <h1>Dealer &amp; Distributor Enquiry</h1>
+      <p>
+        Partner directly with {COMPANY.legalName} to distribute the 19-SKU COLMET&reg; construction chemicals portfolio in
+        your city or region.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container dealer-grid">
+      <div class="dealer-info">
+        <span class="kicker">Why Stock COLMET®</span>
+        <h2>Complete Fast-Moving Portfolio from One Delhi Manufacturer</h2>
+        <p>
+          Dealers and distributors gain direct factory access to high-demand contractor bags (Type 1–4 Tile Adhesives,
+          AAC Block Adhesive, Non-Metallic Floor Hardener) alongside high-margin retail chemical packs (Epoxy Grout
+          Kits, Back Tile Primer, Damp Proof Protect, SBR Latex, and Cem Bond AW+111).
+        </p>
+
+        <div class="benefit-list">
+          <div class="card benefit-item">
+            <Icon name="shield" size={22} />
+            <div>
+              <h3>ISO 9001:2015 Certified Manufacturing</h3>
+              <p>Consistent quality control from our Mundka, New Delhi plant backed by registered trademark protection.</p>
+            </div>
+          </div>
+          <div class="card benefit-item">
+            <Icon name="layers" size={22} />
+            <div>
+              <h3>19-SKU Integrated Product Range</h3>
+              <p>From 250 gm waterproofing bottles to 25 kg industrial bags across four product divisions.</p>
+            </div>
+          </div>
+          <div class="card benefit-item">
+            <Icon name="phone" size={22} />
+            <div>
+              <h3>Direct Trade Desk Support</h3>
+              <p>Reach our trade sales team on {COMPANY.phones[0].display} or {COMPANY.phones[1].display} for wholesale pricing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dealer-direct card">
+          <h3>Prefer Immediate Trade Discussion?</h3>
+          <p>Speak directly with our Mundka dispatch &amp; dealership desk.</p>
+          <div class="dealer-direct__actions">
+            <a
+              href={buildWhatsAppUrl('Hello Drona Adhesives team, I am interested in a COLMET Dealership / Distributorship.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp btn--sm"
+            >
+              <Icon name="whatsapp" size={16} /> WhatsApp Dealership Desk
+            </a>
+            <a href={COMPANY.phones[0].href} class="btn btn--outline btn--sm">
+              <Icon name="phone" size={16} /> Call {COMPANY.phones[0].display}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <EnquiryForm variant="dealer" idPrefix="dealer" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dealer-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.15fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .dealer-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 1.35rem 0;
+  }
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem;
+  }
+  .benefit-item :global(svg) {
+    flex-shrink: 0;
+    color: var(--accent);
+    margin-top: 0.15rem;
+  }
+  .benefit-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+  .benefit-item p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .dealer-direct {
+    background-color: var(--brand-tint);
+    border-color: #c7d4f2;
+  }
+  .dealer-direct h3 {
+    margin-bottom: 0.3rem;
+  }
+  .dealer-direct p {
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+  }
+  .dealer-direct__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+</style>

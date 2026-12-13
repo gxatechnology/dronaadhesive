@@ -1,0 +1,57 @@
+{
+  "sourceDomain": "https://www.dronaadhesive.com",
+  "extractedAt": "2026-12-13",
+  "logosAndFavicons": [
+    {
+      "name": "Drona & COLMET Combined Brand Logo",
+      "sourceUrl": "https://www.dronaadhesive.com/images/logo/drona-colmet-logo.png",
+      "targetLocalPath": "/assets/logos/drona-colmet-logo.png",
+      "reusePolicy": "Client-owned primary brand logo; download, optimize, and host locally"
+    },
+    {
+      "name": "Site Favicon",
+      "sourceUrl": "https://www.dronaadhesive.com/images/logo/favicon.png",
+      "targetLocalPath": "/assets/favicons/favicon.png",
+      "reusePolicy": "Client-owned favicon; download and generate multi-size local favicons"
+    }
+  ],
+  "heroBanners": [
+    { "name": "Slider.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider.png", "issue": "Contains garbled AI-generated text ('SUITABLE FOR NOINEW CONSTRUCTION'); inspect before deciding whether to exclude" },
+    { "name": "Slider-1.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-1.png", "issue": "Inspect visually for quality/text errors" },
+    { "name": "Slider-2.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-2.png", "issue": "Inspect visually for quality/text errors" },
+    { "name": "Slider-3.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-3.png", "issue": "Inspect visually for quality/text errors" },
+    { "name": "Slider-4.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-4.png", "issue": "Inspect visually for quality/text errors" },
+    { "name": "Slider-5.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-5.png", "issue": "Inspect visually for quality/text errors" },
+    { "name": "Slider-6.png", "sourceUrl": "https://www.dronaadhesive.com/images/banners/Slider-6.png", "issue": "Inspect visually for quality/text errors" }
+  ],
+  "productImages": [
+    "colmet-01.webp", "colmet-02.webp", "colmet-03.webp", "colmet-04.webp",
+    "colmet-05.webp", "colmet-06.webp", "colmet-07.webp", "colmet-08.png",
+    "colmet-09.png", "colmet-10.png", "colmet-11.png", "colmet-12.png",
+    "colmet-13.png", "colmet-14.png", "colmet-15.png", "colmet-16.png",
+    "colmet-17.png", "colmet-18.png", "colmet-19.png"
+  ],
+  "certifications": [
+    {
+      "name": "ISO 9001:2015 Certificate (KVQA)",
+      "sourceUrl": "https://www.dronaadhesive.com/images/certifications/certifications-iso.webp",
+      "targetLocalPath": "/assets/images/certifications/iso-9001-2015-certificate.webp"
+    },
+    {
+      "name": "Certificate of Incorporation",
+      "sourceUrl": "https://www.dronaadhesive.com/images/certifications/certifications-2.webp",
+      "targetLocalPath": "/assets/images/certifications/certificate-of-incorporation.webp"
+    },
+    {
+      "name": "COLMET Trademark Registration Certificate",
+      "sourceUrl": "https://www.dronaadhesive.com/images/certifications/certifications-3.webp",
+      "targetLocalPath": "/assets/images/certifications/colmet-trademark-certificate.webp"
+    }
+  ],
+  "externalDependenciesToEliminate": [
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap",
+    "https://fonts.gstatic.com/*",
+    "https://code.jquery.com/jquery-3.7.1.min.js",
+    "https://www.google.com/maps/embed?..."
+  ]
+}

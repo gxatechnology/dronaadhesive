@@ -1,0 +1,305 @@
+{
+  "logos": [
+    {
+      "file": "/assets/logos/drona-colmet-logo.webp",
+      "original": "/assets/logos/drona-colmet-logo.png",
+      "width": 1600,
+      "height": 548,
+      "source": "https://www.dronaadhesive.com/images/logo/drona-colmet-logo.png"
+    }
+  ],
+  "favicons": [
+    {
+      "file": "/favicon.ico",
+      "png": "/assets/favicons/favicon.png",
+      "source": "https://www.dronaadhesive.com/images/logo/favicon.png",
+      "width": 64,
+      "height": 64
+    }
+  ],
+  "products": [
+    {
+      "slug": "colmet-tile-adhesive-type-1-grey",
+      "name": "Colmet Tile Adhesive Type-1 Grey",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-1-grey.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-1-grey-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-01.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-2-grey",
+      "name": "Colmet Tile Adhesive Type-2 Grey",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-2-grey.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-2-grey-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-02.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-2-white",
+      "name": "Colmet Tile Adhesive Type-2 White",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-2-white.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-2-white-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-03.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-3-grey",
+      "name": "Colmet Tile Adhesive Type-3 Grey",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-3-grey.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-3-grey-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-04.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-3-white",
+      "name": "Colmet Tile Adhesive Type-3 White",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-3-white.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-3-white-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-05.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-4-grey",
+      "name": "Colmet Tile Adhesive Type-4 Grey",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-4-grey.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-4-grey-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-06.webp"
+    },
+    {
+      "slug": "colmet-tile-adhesive-type-4-white",
+      "name": "Colmet Tile Adhesive Type-4 White",
+      "file": "/assets/images/products/colmet-tile-adhesive-type-4-white.webp",
+      "smallVariant": "/assets/images/products/colmet-tile-adhesive-type-4-white-sm.webp",
+      "width": 1920,
+      "height": 1920,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-07.webp"
+    },
+    {
+      "slug": "colmet-aac-blocks-laying-adhesive",
+      "name": "Colmet AAC Blocks Laying Adhesive",
+      "file": "/assets/images/products/colmet-aac-blocks-laying-adhesive.webp",
+      "smallVariant": "/assets/images/products/colmet-aac-blocks-laying-adhesive-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-08.png"
+    },
+    {
+      "slug": "colmet-floor-hardener-non-metallic",
+      "name": "Colmet Floor Hardener Non Metallic",
+      "file": "/assets/images/products/colmet-floor-hardener-non-metallic.webp",
+      "smallVariant": "/assets/images/products/colmet-floor-hardener-non-metallic-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-09.png"
+    },
+    {
+      "slug": "colmet-type-5-epoxy-grout-kit",
+      "name": "Colmet Type-5 Epoxy Grout Kit",
+      "file": "/assets/images/products/colmet-type-5-epoxy-grout-kit.webp",
+      "smallVariant": "/assets/images/products/colmet-type-5-epoxy-grout-kit-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-10.png"
+    },
+    {
+      "slug": "colmet-back-tile-primer",
+      "name": "Colmet Back Tile Primer",
+      "file": "/assets/images/products/colmet-back-tile-primer.webp",
+      "smallVariant": "/assets/images/products/colmet-back-tile-primer-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-11.png"
+    },
+    {
+      "slug": "colmet-epoxy-xdrb-stain-proof-grout",
+      "name": "Colmet Epoxy XDRB Stain Proof Grout",
+      "file": "/assets/images/products/colmet-epoxy-xdrb-stain-proof-grout.webp",
+      "smallVariant": "/assets/images/products/colmet-epoxy-xdrb-stain-proof-grout-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-12.png"
+    },
+    {
+      "slug": "colmet-damp-proof-protect",
+      "name": "Colmet Damp Proof Protect",
+      "file": "/assets/images/products/colmet-damp-proof-protect.webp",
+      "smallVariant": "/assets/images/products/colmet-damp-proof-protect-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-13.png"
+    },
+    {
+      "slug": "colmet-cem-bond-aw-111-5kg",
+      "name": "Colmet Cem Bond AW+111 (5 kg)",
+      "file": "/assets/images/products/colmet-cem-bond-aw-111-5kg.webp",
+      "smallVariant": "/assets/images/products/colmet-cem-bond-aw-111-5kg-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-14.png"
+    },
+    {
+      "slug": "colmet-cem-bond-aw-111-1kg",
+      "name": "Colmet Cem Bond AW+111 (1 kg)",
+      "file": "/assets/images/products/colmet-cem-bond-aw-111-1kg.webp",
+      "smallVariant": "/assets/images/products/colmet-cem-bond-aw-111-1kg-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-15.png"
+    },
+    {
+      "slug": "colmet-grout-admix",
+      "name": "Colmet Grout Admix",
+      "file": "/assets/images/products/colmet-grout-admix.webp",
+      "smallVariant": "/assets/images/products/colmet-grout-admix-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-16.png"
+    },
+    {
+      "slug": "colmet-sbr-latex-wp-111-250gm",
+      "name": "Colmet SBR Latex WP-111 (250 gm)",
+      "file": "/assets/images/products/colmet-sbr-latex-wp-111-250gm.webp",
+      "smallVariant": "/assets/images/products/colmet-sbr-latex-wp-111-250gm-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-17.png"
+    },
+    {
+      "slug": "colmet-sbr-latex-wp-111-5kg",
+      "name": "Colmet SBR Latex WP-111 (5 kg)",
+      "file": "/assets/images/products/colmet-sbr-latex-wp-111-5kg.webp",
+      "smallVariant": "/assets/images/products/colmet-sbr-latex-wp-111-5kg-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-18.png"
+    },
+    {
+      "slug": "colmet-one-pack-water-resistant-tile-grout",
+      "name": "Colmet One Pack Water Resistant Tile Grout",
+      "file": "/assets/images/products/colmet-one-pack-water-resistant-tile-grout.webp",
+      "smallVariant": "/assets/images/products/colmet-one-pack-water-resistant-tile-grout-sm.webp",
+      "width": 1600,
+      "height": 1600,
+      "smallWidth": 480,
+      "smallHeight": 480,
+      "source": "https://www.dronaadhesive.com/images/products/colmet-19.png"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "ISO 9001:2015 Certificate (KVQA)",
+      "file": "/assets/images/certifications/iso-9001-2015-certificate.webp",
+      "width": 1020,
+      "height": 1430,
+      "source": "https://www.dronaadhesive.com/images/certifications/certifications-iso.webp"
+    },
+    {
+      "name": "Certificate of Incorporation (Drona Adhesives Pvt. Ltd.)",
+      "file": "/assets/images/certifications/certificate-of-incorporation.webp",
+      "width": 1020,
+      "height": 1430,
+      "source": "https://www.dronaadhesive.com/images/certifications/certifications-2.webp"
+    },
+    {
+      "name": "COLMET Trade Mark Registration Certificate",
+      "file": "/assets/images/certifications/colmet-trademark-certificate.webp",
+      "width": 1020,
+      "height": 1430,
+      "source": "https://www.dronaadhesive.com/images/certifications/certifications-3.webp"
+    }
+  ],
+  "raw_banners_inspected": [
+    {
+      "name": "Slider.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider.png",
+      "width": 1600,
+      "height": 800,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider.png"
+    },
+    {
+      "name": "Slider-1.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-1.png",
+      "width": 1600,
+      "height": 751,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-1.png"
+    },
+    {
+      "name": "Slider-2.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-2.png",
+      "width": 1600,
+      "height": 751,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-2.png"
+    },
+    {
+      "name": "Slider-3.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-3.png",
+      "width": 1600,
+      "height": 751,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-3.png"
+    },
+    {
+      "name": "Slider-4.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-4.png",
+      "width": 1600,
+      "height": 751,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-4.png"
+    },
+    {
+      "name": "Slider-5.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-5.png",
+      "width": 1600,
+      "height": 749,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-5.png"
+    },
+    {
+      "name": "Slider-6.png",
+      "stagingPath": "C:\\Users\\tauqe\\Documents\\DRONA ADHESIVES\\research\\raw-banners\\Slider-6.png",
+      "width": 1600,
+      "height": 753,
+      "source": "https://www.dronaadhesive.com/images/banners/Slider-6.png"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) | Drona Adhesives Private Limited — COLMET"
+  description="The requested page could not be found on the Drona Adhesives / COLMET website."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container not-found-box">
+      <span class="kicker">Error 404</span>
+      <h1>Page Not Found</h1>
+      <p>
+        The page you requested may have moved during the COLMET website redesign, or the URL may be mistyped. Use the
+        links below to browse our product catalogue or reach our team.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn--primary">Return to Homepage</a>
+        <a href="/products/" class="btn btn--brand">Browse 19 COLMET Products</a>
+        <a href="/contact/" class="btn btn--outline">Contact Sales Desk</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-box {
+    max-width: 680px;
+    padding-block: 3rem;
+  }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+</style>

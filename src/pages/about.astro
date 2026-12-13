@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { COMPANY } from '../data/company';
+---
+
+<BaseLayout
+  title="About Drona Adhesives Private Limited | COLMET Manufacturer, New Delhi"
+  description="Learn about Drona Adhesives Private Limited, incorporated in 2010 in Mundka, New Delhi, manufacturing COLMET tile adhesives, marble fixing solutions, and construction chemicals."
+  canonicalPath="/about/"
+>
+  <section class="page-banner">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'About Us' }]} dark />
+      <span class="kicker">Corporate Overview</span>
+      <h1>Drona Adhesives Private Limited</h1>
+      <p>
+        Indian manufacturer of polymer-modified tile adhesives, marble fixing systems, tile grouts, and construction
+        chemicals under the registered brand <strong>COLMET&reg;</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <span class="kicker">Company Background</span>
+        <h2>Engineering Dependable Bonding &amp; Surface Chemistry Since 2010</h2>
+        <p>
+          Incorporated on <strong>{COMPANY.incorporatedDate}</strong> (CIN: <code>{COMPANY.cin}</code>),{' '}
+          <strong>{COMPANY.legalName}</strong> operates from its manufacturing facility in{' '}
+          <strong>{COMPANY.manufacturingLocation}</strong>. Under the registered trademark{' '}
+          <strong>{COMPANY.brand}&reg;</strong> (Trade Mark No. {COMPANY.trademarkNumber}), the company develops and
+          supplies cementitious adhesives, grouts, primers, and waterproofing admixtures for modern Indian construction.
+        </p>
+        <p>
+          Drona Adhesives specializes in cement-based, high-polymer-modified thin-bed and thick-bed adhesives formulated
+          for fixing floor and wall tiles, marble, natural stone, and AAC blocks across residential, commercial, and
+          institutional projects.
+        </p>
+        <p>
+          Our manufacturing processes are certified under <strong>{COMPANY.isoStandard}</strong> (Certificate No.{' '}
+          {COMPANY.isoCertificateNo}, {COMPANY.isoRegistrar}), and products are formulated in accordance with{' '}
+          <strong>BIS {COMPANY.bisReference}</strong> guidelines.
+        </p>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Legal Entity</th>
+              <td>{COMPANY.legalName}</td>
+            </tr>
+            <tr>
+              <th>Registered Brand</th>
+              <td>{COMPANY.brand}® ({COMPANY.brandLine})</td>
+            </tr>
+            <tr>
+              <th>Corporate Identity Number (CIN)</th>
+              <td>{COMPANY.cin} (Incorporated {COMPANY.incorporatedDate})</td>
+            </tr>
+            <tr>
+              <th>Trademark Registration</th>
+              <td>No. {COMPANY.trademarkNumber} · {COMPANY.trademarkDate}</td>
+            </tr>
+            <tr>
+              <th>Quality Certification</th>
+              <td>{COMPANY.isoStandard} · Cert. {COMPANY.isoCertificateNo} (Valid until {COMPANY.isoValidUntil})</td>
+            </tr>
+            <tr>
+              <th>Operational / Factory Address</th>
+              <td>{COMPANY.operationalAddress}</td>
+            </tr>
+            <tr>
+              <th>Registered Document Address</th>
+              <td>{COMPANY.registeredDocumentAddress}</td>
+            </tr>
+            <tr>
+              <th>Supply Network</th>
+              <td>Mundka, New Delhi — Supplying across India</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="kicker">Manufacturing &amp; Values</span>
+        <h2>How We Support Projects &amp; Trade Partners</h2>
+        <p>Consistent quality control, transparent specifications, and responsive dispatch from Delhi.</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card value-card">
+          <Icon name="shield" size={24} />
+          <h3>ISO 9001:2015 Discipline</h3>
+          <p>Quality management audited by KVQA Certification Services covering manufacture and supply of tile adhesives and build care solutions.</p>
+        </div>
+        <div class="card value-card">
+          <Icon name="layers" size={24} />
+          <h3>Complete System Coverage</h3>
+          <p>19 specialized SKUs spanning surface primers, thin-bed adhesives, epoxy grouts, AAC block mortar, floor hardeners, and waterproofing.</p>
+        </div>
+        <div class="card value-card">
+          <Icon name="truck" size={24} />
+          <h3>Pan-India Supply Reach</h3>
+          <p>Working alongside architects, builders, real estate developers, contractors, masons, and material dealers across India.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .value-card :global(svg) {
+    color: var(--accent);
+  }
+  .value-card h3 {
+    margin: 0;
+  }
+  .value-card p {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+export interface AccordionItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  items: AccordionItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="accordion">
+  {items.map((item, idx) => (
+    <details class="accordion-item" open={idx === 0}>
+      <summary>
+        <span>{item.question}</span>
+        <span class="accordion-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="accordion-body">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .accordion-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .accordion-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    min-height: 48px;
+  }
+  .accordion-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .accordion-item[open] summary {
+    background-color: var(--brand-tint);
+    color: var(--brand-primary);
+    border-bottom: 1px solid var(--border);
+  }
+  .accordion-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--accent);
+    transition: transform 0.18s ease;
+  }
+  .accordion-item[open] .accordion-icon {
+    transform: rotate(45deg);
+  }
+  .accordion-body {
+    padding: 1rem 1.25rem;
+    color: var(--body);
+    font-size: 0.95rem;
+  }
+  .accordion-body p {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,332 @@
+---
+import { MODELS_3D, type Model3DAsset } from '../data/models3d';
+import Icon from './Icon.astro';
+
+export interface Props {
+  initialSlug?: string;
+  models?: Model3DAsset[];
+}
+
+const { initialSlug = MODELS_3D[0].slug, models = MODELS_3D } = Astro.props;
+const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
+---
+
+<div
+  class="viewer-3d-shell card"
+  data-product-viewer-3d
+  data-initial-model={activeModel.modelPath}
+  data-mode="3d"
+>
+  <div class="viewer-3d-layout">
+    <div class="viewer-3d-stage" data-viewer-stage>
+      <canvas
+        class="viewer-3d-canvas"
+        data-viewer-canvas
+        aria-label={`Interactive 3D model of ${activeModel.name}`}
+      ></canvas>
+
+      <div class="viewer-2d-fallback" data-viewer-fallback>
+        <img
+          data-viewer-fallback-img
+          src={activeModel.fallbackImage}
+          alt={activeModel.fallbackAlt}
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="viewer-loading" data-viewer-loading>
+        <span>Loading compressed 3D GLB model...</span>
+      </div>
+
+      <div class="viewer-hud-top">
+        <span class="badge badge--brand">Drag to Rotate · Scroll to Zoom</span>
+        <div class="viewer-controls">
+          <button type="button" class="ctrl-btn" data-viewer-reset>Reset View</button>
+          <button type="button" class="ctrl-btn" data-viewer-autospin aria-pressed="true">Pause Spin</button>
+          <button type="button" class="ctrl-btn" data-viewer-mode-toggle aria-pressed="false">2D Pack View</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewer-3d-sidebar">
+      <div class="viewer-info">
+        <div class="viewer-meta-row">
+          <span class="badge badge--accent" data-viewer-category>{activeModel.categoryLabel}</span>
+          <span class="pack-tag" data-viewer-packaging>{activeModel.packaging}</span>
+        </div>
+        <h3 data-viewer-title>{activeModel.name}</h3>
+        <p data-viewer-summary>{activeModel.summary}</p>
+        <div class="viewer-cta-row">
+          <a href={`/products/${activeModel.slug}/`} class="btn btn--brand btn--sm" data-viewer-detail-link>
+            Full Specifications <Icon name="arrow-right" size={15} />
+          </a>
+          <a
+            href={`/contact/?product=${encodeURIComponent(activeModel.name)}&type=Quote#enquiry-form`}
+            class="btn btn--primary btn--sm"
+            data-viewer-quote-link
+          >
+            Request Quote
+          </a>
+        </div>
+      </div>
+
+      <div class="viewer-switcher">
+        <span class="switcher-label">Select 3D Packaging Model ({models.length} GLB Assets):</span>
+        <div class="switcher-grid" role="group" aria-label="Switch 3D product model">
+          {models.map((item) => (
+            <button
+              type="button"
+              class:list={['model-switch-btn', { 'is-active': item.slug === activeModel.slug }]}
+              data-model-switch={item.modelPath}
+              data-slug={item.slug}
+              data-name={item.name}
+              data-category={item.categoryLabel}
+              data-packaging={item.packaging}
+              data-summary={item.summary}
+              data-fallback={item.fallbackImage}
+            >
+              <img src={item.fallbackImage} alt="" width="36" height="36" loading="lazy" />
+              <div>
+                <strong>{item.shortLabel}</strong>
+                <span>{item.packaging}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/product-viewer-3d.ts';
+</script>
+
+<style>
+  .viewer-3d-shell {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  .viewer-3d-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: stretch;
+  }
+  @media (max-width: 980px) {
+    .viewer-3d-layout {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .viewer-3d-stage {
+    position: relative;
+    height: 520px;
+    max-height: 520px;
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #e7edf6 68%, #d5dfee 100%);
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+  }
+  @media (max-width: 980px) {
+    .viewer-3d-stage {
+      height: 360px;
+      max-height: 360px;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+  .viewer-3d-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .viewer-3d-canvas:active {
+    cursor: grabbing;
+  }
+  .viewer-2d-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4.5rem 1.75rem 1.75rem;
+    background: #f8fafc;
+  }
+  .viewer-2d-fallback img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+  [data-mode='2d'] .viewer-3d-canvas {
+    display: none;
+  }
+  [data-mode='2d'] .viewer-2d-fallback {
+    display: flex;
+  }
+  [data-webgl-ready='true'][data-mode='3d'] .viewer-2d-fallback {
+    display: none;
+  }
+  .viewer-loading {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 4;
+    background: rgba(11, 19, 50, 0.86);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+  .viewer-hud-top {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    right: 0.9rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    pointer-events: auto;
+  }
+  .ctrl-btn {
+    min-height: 34px;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .ctrl-btn:hover {
+    border-color: var(--brand-mid);
+    color: var(--brand-primary);
+  }
+  .ctrl-btn[aria-pressed='true'] {
+    background: var(--brand-primary);
+    color: #ffffff;
+    border-color: var(--brand-primary);
+  }
+
+  .viewer-3d-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    gap: 1.25rem;
+  }
+  .viewer-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.6rem;
+  }
+  .pack-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+  }
+  .viewer-info h3 {
+    margin-bottom: 0.45rem;
+    font-size: 1.65rem;
+  }
+  .viewer-info p {
+    margin: 0 0 1rem;
+    font-size: 0.94rem;
+    color: var(--body);
+  }
+  .viewer-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .viewer-switcher {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+  }
+  .switcher-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.65rem;
+  }
+  .switcher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (max-width: 520px) {
+    .switcher-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .model-switch-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.65rem;
+    text-align: left;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    min-height: 48px;
+    font-family: var(--font-sans);
+  }
+  .model-switch-btn:hover {
+    border-color: var(--brand-mid);
+  }
+  .model-switch-btn.is-active {
+    background-color: var(--brand-tint);
+    border-color: var(--brand-primary);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .model-switch-btn img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .model-switch-btn strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .model-switch-btn span {
+    display: block;
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+</style>

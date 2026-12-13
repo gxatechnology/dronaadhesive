@@ -1,0 +1,231 @@
+---
+import { COMPANY, buildWhatsAppUrl } from '../data/company';
+import { PRODUCTS } from '../data/products';
+import Icon from './Icon.astro';
+
+const featuredProducts = PRODUCTS.slice(0, 5);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img
+          src={COMPANY.logo.webp}
+          alt={COMPANY.logo.alt}
+          width="165"
+          height="57"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <p>{COMPANY.overview}</p>
+      <div class="footer-meta">
+        <span><strong>CIN:</strong> {COMPANY.cin}</span>
+        <span><strong>ISO 9001:2015:</strong> {COMPANY.isoCertificateNo}</span>
+        <span><strong>TM Reg.:</strong> {COMPANY.trademarkNumber}</span>
+      </div>
+    </div>
+
+    <div>
+      <h3>Navigation</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/products/">Products Catalogue</a></li>
+        <li><a href="/applications/">Applications &amp; Solutions</a></li>
+        <li><a href="/industries/">Industries We Serve</a></li>
+        <li><a href="/certifications/">Quality &amp; Certifications</a></li>
+        <li><a href="/dealers/">Dealer &amp; Distributor Enquiry</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Core Products</h3>
+      <ul class="footer-links">
+        {featuredProducts.map((product) => (
+          <li><a href={`/products/${product.slug}/`}>{product.name}</a></li>
+        ))}
+        <li><a href="/products/?category=grout">Tile Grouts &amp; Epoxy</a></li>
+        <li><a href="/products/?category=chemicals">Waterproofing &amp; Block Adhesives</a></li>
+        <li><a href="/products/" class="view-all-link">View All 19 Products &rarr;</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Manufacturing &amp; Contact</h3>
+      <ul class="footer-contact">
+        <li>
+          <Icon name="map-pin" size={16} />
+          <span>{COMPANY.operationalAddress}</span>
+        </li>
+        <li>
+          <Icon name="phone" size={16} />
+          <span>
+            <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].display}</a>,{' '}
+            <a href={COMPANY.phones[1].href}>{COMPANY.phones[1].display}</a>
+          </span>
+        </li>
+        <li>
+          <Icon name="mail" size={16} />
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+        </li>
+      </ul>
+      <div class="footer-actions">
+        <a href="/contact/#enquiry-form" class="btn btn--primary btn--sm">Send Enquiry</a>
+        <a
+          href={buildWhatsAppUrl('Hello Drona Adhesives team, I would like to request a quote for COLMET products.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-light btn--sm"
+        >
+          <Icon name="whatsapp" size={16} /> WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom__inner">
+      <p>
+        &copy; {currentYear} {COMPANY.legalName}. Brand <strong>{COMPANY.brand}</strong>. All rights reserved.
+      </p>
+      <div class="footer-legal">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Disclaimer</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--brand-deep);
+    color: #cbd5e1;
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+    border-top: 3px solid var(--accent);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 1.1fr 1.25fr;
+    gap: 2.25rem;
+    padding-bottom: 3rem;
+  }
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .footer-logo-wrap {
+    display: inline-block;
+    background: #ffffff;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+  }
+  .footer-logo-wrap img {
+    height: 40px;
+    width: auto;
+  }
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: #cbd5e1;
+  }
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+  .site-footer h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .footer-links,
+  .footer-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .footer-links a {
+    color: #cbd5e1;
+  }
+  .footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+  .view-all-link {
+    color: #fb923c !important;
+    font-weight: 600;
+  }
+  .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+  .footer-contact li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: #fb923c;
+  }
+  .footer-contact a {
+    color: #ffffff;
+  }
+  .footer-contact a:hover {
+    color: #fb923c;
+  }
+  .footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.15rem;
+  }
+  .footer-bottom {
+    background-color: #070d24;
+    padding-block: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+  .footer-bottom__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .footer-bottom p {
+    margin: 0;
+  }
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .footer-legal a {
+    color: #cbd5e1;
+  }
+  .footer-legal a:hover {
+    color: #ffffff;
+  }
+</style>

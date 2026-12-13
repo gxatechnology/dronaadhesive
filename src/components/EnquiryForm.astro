@@ -1,0 +1,235 @@
+---
+import { COMPANY } from '../data/company';
+import { PRODUCTS } from '../data/products';
+
+export interface Props {
+  variant?: 'contact' | 'dealer';
+  idPrefix?: string;
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  variant = 'contact',
+  idPrefix = variant,
+  heading = variant === 'dealer' ? 'Dealer & Distributor Application' : 'Send Business or Technical Enquiry',
+  subheading = variant === 'dealer'
+    ? 'Apply to become an authorized COLMET dealer or regional distributor.'
+    : 'Reach our sales and technical support desk in Mundka, New Delhi.',
+} = Astro.props;
+
+const endpoint = variant === 'dealer' ? '/api/dealer-enquiry' : '/api/enquiry';
+---
+
+<div class="card enquiry-box" data-enquiry-wrapper>
+  <div class="enquiry-box__head">
+    <h3>{heading}</h3>
+    <p>{subheading}</p>
+  </div>
+
+  <form
+    class="enquiry-form"
+    action={endpoint}
+    method="post"
+    novalidate
+    data-form-variant={variant}
+    data-whatsapp-number={COMPANY.whatsappNumberRaw}
+    data-fallback-email={COMPANY.email}
+  >
+    {/* Honeypot anti-spam field */}
+    <div class="sr-only" aria-hidden="true">
+      <label for={`${idPrefix}-website`}>Leave this field empty</label>
+      <input type="text" id={`${idPrefix}-website`} name="website_url" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form-grid">
+      {variant === 'dealer' ? (
+        <>
+          <div class="form-field">
+            <label for={`${idPrefix}-business`}>Business / Firm Name <span aria-hidden="true">*</span></label>
+            <input type="text" id={`${idPrefix}-business`} name="businessName" required autocomplete="organization" />
+            <span class="form-error" data-error-for="businessName"></span>
+          </div>
+          <div class="form-field">
+            <label for={`${idPrefix}-person`}>Contact Person <span aria-hidden="true">*</span></label>
+            <input type="text" id={`${idPrefix}-person`} name="contactPerson" required autocomplete="name" />
+            <span class="form-error" data-error-for="contactPerson"></span>
+          </div>
+        </>
+      ) : (
+        <>
+          <div class="form-field">
+            <label for={`${idPrefix}-name`}>Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id={`${idPrefix}-name`} name="name" required autocomplete="name" />
+            <span class="form-error" data-error-for="name"></span>
+          </div>
+          <div class="form-field">
+            <label for={`${idPrefix}-company`}>Company / Firm Name</label>
+            <input type="text" id={`${idPrefix}-company`} name="company" autocomplete="organization" />
+            <span class="form-error" data-error-for="company"></span>
+          </div>
+        </>
+      )}
+
+      <div class="form-field">
+        <label for={`${idPrefix}-phone`}>Mobile Number <span aria-hidden="true">*</span></label>
+        <input
+          type="tel"
+          id={`${idPrefix}-phone`}
+          name="phone"
+          required
+          placeholder="+91 98XXXXXXXX"
+          autocomplete="tel"
+        />
+        <span class="form-error" data-error-for="phone"></span>
+      </div>
+
+      <div class="form-field">
+        <label for={`${idPrefix}-email`}>Email Address <span aria-hidden="true">*</span></label>
+        <input type="email" id={`${idPrefix}-email`} name="email" required autocomplete="email" />
+        <span class="form-error" data-error-for="email"></span>
+      </div>
+
+      {variant === 'dealer' && (
+        <>
+          <div class="form-field">
+            <label for={`${idPrefix}-city`}>City <span aria-hidden="true">*</span></label>
+            <input type="text" id={`${idPrefix}-city`} name="city" required autocomplete="address-level2" />
+            <span class="form-error" data-error-for="city"></span>
+          </div>
+          <div class="form-field">
+            <label for={`${idPrefix}-state`}>State <span aria-hidden="true">*</span></label>
+            <input type="text" id={`${idPrefix}-state`} name="state" required autocomplete="address-level1" />
+            <span class="form-error" data-error-for="state"></span>
+          </div>
+          <div class="form-field">
+            <label for={`${idPrefix}-btype`}>Business Type <span aria-hidden="true">*</span></label>
+            <select id={`${idPrefix}-btype`} name="businessType" required>
+              <option value="">Select business type</option>
+              <option value="Building Material Dealer">Building Material Dealer</option>
+              <option value="Wholesale Distributor">Wholesale Distributor</option>
+              <option value="Tile & Sanitaryware Showroom">Tile &amp; Sanitaryware Showroom</option>
+              <option value="Hardware & Paint Retailer">Hardware &amp; Paint Retailer</option>
+              <option value="Project Supply / Contractor">Project Supply / Contractor</option>
+            </select>
+            <span class="form-error" data-error-for="businessType"></span>
+          </div>
+        </>
+      )}
+
+      {variant === 'contact' && (
+        <div class="form-field">
+          <label for={`${idPrefix}-category`}>Enquiry Category <span aria-hidden="true">*</span></label>
+          <select id={`${idPrefix}-category`} name="enquiryType" required>
+            <option value="Product Quote">Product Quote / Bulk Order</option>
+            <option value="Technical Data Sheet (TDS)">Request Technical Data Sheet (TDS)</option>
+            <option value="Project Specification">Architect / Project Specification</option>
+            <option value="Dealer / Distributorship">Dealer / Distributorship</option>
+            <option value="General Enquiry">General Business Enquiry</option>
+          </select>
+          <span class="form-error" data-error-for="enquiryType"></span>
+        </div>
+      )}
+
+      <div class="form-field">
+        <label for={`${idPrefix}-product`}>Product Interest</label>
+        <select id={`${idPrefix}-product`} name="productInterest">
+          <option value="General COLMET Range">Full COLMET Product Range</option>
+          <option value="Tile Adhesives (Type 1-4)">Tile Adhesives (Type 1–4)</option>
+          <option value="Marble & Stone Fixing">Marble &amp; Stone Fixing</option>
+          <option value="Tile Grouts & Epoxy">Tile Grouts &amp; Epoxy</option>
+          <option value="Waterproofing & Chemicals">Waterproofing &amp; Construction Chemicals</option>
+          {PRODUCTS.map((p) => (
+            <option value={p.name}>{p.name} ({p.packaging})</option>
+          ))}
+        </select>
+        <span class="form-error" data-error-for="productInterest"></span>
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for={`${idPrefix}-message`}>Requirement / Message <span aria-hidden="true">*</span></label>
+        <textarea
+          id={`${idPrefix}-message`}
+          name="message"
+          rows={4}
+          required
+          placeholder="Share estimated quantity, project location, product grade, or technical data sheet request..."
+        ></textarea>
+        <span class="form-error" data-error-for="message"></span>
+      </div>
+
+      <div class="form-field form-field--full consent-row">
+        <label class="checkbox-label" for={`${idPrefix}-consent`}>
+          <input type="checkbox" id={`${idPrefix}-consent`} name="consent" required />
+          <span>
+            I agree to Drona Adhesives Private Limited contacting me regarding this enquiry in accordance with the{' '}
+            <a href="/privacy-policy/">Privacy Policy</a>.
+          </span>
+        </label>
+        <span class="form-error" data-error-for="consent"></span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" data-submit-btn>
+        {variant === 'dealer' ? 'Submit Dealer Application' : 'Submit Enquiry'}
+      </button>
+      <span class="form-note">Direct desk: {COMPANY.phones[0].display} · {COMPANY.email}</span>
+    </div>
+
+    <div class="form-status-region" aria-live="polite"></div>
+  </form>
+</div>
+
+<script>
+  import '../scripts/forms.ts';
+</script>
+
+<style>
+  .enquiry-box__head {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .enquiry-box__head h3 {
+    margin-bottom: 0.3rem;
+  }
+  .enquiry-box__head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-weight: 400 !important;
+    font-size: 0.875rem !important;
+    color: var(--body) !important;
+    cursor: pointer;
+  }
+  .checkbox-label input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .form-note {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .form-status-region :global(.fallback-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+  }
+</style>

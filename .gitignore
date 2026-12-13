@@ -1,0 +1,35 @@
+# Dependencies & build caches
+node_modules/
+dist/
+.astro/
+.cache/
+*.tsbuildinfo
+
+# Environment & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+
+# Generated packages, backups & browser recordings
+FINAL_BUILD/
+deliverables/
+backups/
+reports/videos/
+reports/screenshots/
+reports/screenshots-3d/
+research/raw-banners/
+research/raw-products/
+*.zip
+*.mp4
+*.webm
