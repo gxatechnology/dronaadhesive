@@ -100,21 +100,31 @@ function initViewerInstance(root: HTMLElement): void {
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, canvas!);
-    // Preserve native vertical page scrolling while enabling 1-finger swipe rotate and 2-finger pinch zoom
-    canvas!.style.touchAction = 'pan-y';
-    controls.touches = {
-      ONE: THREE.TOUCH.ROTATE,
-      TWO: THREE.TOUCH.DOLLY_ROTATE,
-    };
+    // Lock touch gestures exclusively on the interactive 3D canvas while keeping external page scrolling natural
+    canvas!.style.touchAction = 'none';
+    controls.enableRotate = true;
+    controls.enableZoom = true;
+    controls.enablePan = false;
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
-    controls.enablePan = false;
     controls.minDistance = 2.15;
     controls.maxDistance = 4.55;
     controls.minPolarAngle = Math.PI * 0.18;
     controls.maxPolarAngle = Math.PI * 0.68;
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_ROTATE,
+    };
     controls.autoRotate = autoSpin;
     controls.autoRotateSpeed = 1.35;
+
+    canvas!.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
 
     const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.9);
     keyLight.position.set(2.4, 3.4, 3.2);

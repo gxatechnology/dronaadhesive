@@ -186,7 +186,7 @@ const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
     height: 100%;
     display: block;
     cursor: grab;
-    touch-action: pan-y;
+    touch-action: none;
   }
   .viewer-3d-canvas:active {
     cursor: grabbing;
@@ -200,6 +200,9 @@ const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
     justify-content: center;
     padding: 4.5rem 1.75rem 1.75rem;
     background: var(--surface-warm);
+  }
+  [data-mode='3d'] .viewer-2d-fallback {
+    pointer-events: none;
   }
   .viewer-2d-fallback img {
     max-height: 100%;
@@ -227,6 +230,7 @@ const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
     font-weight: 600;
     padding: 0.35rem 0.75rem;
     border-radius: var(--radius-sm);
+    pointer-events: none;
   }
   .viewer-hud-top {
     position: absolute;

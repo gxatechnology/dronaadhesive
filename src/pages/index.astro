@@ -503,7 +503,7 @@ const scrollStorySteps = [
     position: relative;
     height: clamp(320px, 38vw, 430px);
     cursor: grab;
-    touch-action: pan-y;
+    touch-action: none;
   }
   .hero-stage-card.is-dragging .hero-canvas-wrap {
     cursor: grabbing;
@@ -515,6 +515,10 @@ const scrollStorySteps = [
     height: 100%;
     display: block;
     z-index: 2;
+    touch-action: none;
+  }
+  [data-mode='fallback'] .hero-canvas-wrap {
+    touch-action: auto;
   }
   .hero-2d-fallback {
     position: absolute;

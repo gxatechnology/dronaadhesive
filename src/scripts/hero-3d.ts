@@ -198,6 +198,9 @@ export function initHero3DStage(): void {
 
   let lastW = 0;
   let lastH = 0;
+  let baseCamZ = 3.0;
+  let zoomOffsetZ = 0;
+
   function resize(): void {
     const rect = canvasWrap.getBoundingClientRect();
     const w = Math.max(240, Math.round(rect.width));
@@ -207,7 +210,8 @@ export function initHero3DStage(): void {
     lastH = h;
     const aspect = w / h;
     camera.aspect = aspect;
-    camera.position.z = isSmallScreen ? (aspect > 1.25 ? 2.68 : 2.95) : aspect < 1.05 ? 3.25 : 3.0;
+    baseCamZ = isSmallScreen ? (aspect > 1.25 ? 2.68 : 2.95) : aspect < 1.05 ? 3.25 : 3.0;
+    camera.position.z = THREE.MathUtils.clamp(baseCamZ + zoomOffsetZ, 1.95, 4.25);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
@@ -216,83 +220,130 @@ export function initHero3DStage(): void {
   const ro = new ResizeObserver(() => requestAnimationFrame(resize));
   ro.observe(canvasWrap);
 
-  // Pointer parallax + scroll-safe horizontal touch rotation on the hero canvas
+  // Unified pointer interaction inside hero canvas: 1-finger horizontal/vertical/diagonal orbit, 2-finger pinch zoom, desktop hover parallax
   let targetTiltX = 0.04;
   let targetRotY = -0.18;
-  let dragActive = false;
-  let gestureLocked = false;
-  let isTouchPointer = false;
-  let startX = 0;
-  let startY = 0;
-  let lastPointerX = 0;
   let dragOffsetY = 0;
+  let dragTiltX = 0.04;
+  let dragActive = false;
+
+  const activePointers = new Map<number, { x: number; y: number }>();
+  let prevPinchDist: number | null = null;
+
+  function getPinchDistance(): number | null {
+    if (activePointers.size < 2) return null;
+    const pts = Array.from(activePointers.values());
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  }
+
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.cancelable) e.preventDefault();
+    },
+    { passive: false }
+  );
 
   canvas.addEventListener('pointerdown', (e) => {
-    isTouchPointer = e.pointerType === 'touch';
-    startX = e.clientX;
-    startY = e.clientY;
-    lastPointerX = e.clientX;
-    if (isTouchPointer) {
-      dragActive = false;
-      gestureLocked = false;
-    } else {
-      dragActive = true;
-      gestureLocked = true;
-      container.classList.add('is-dragging');
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore capture errors on synthetic pointers
     }
+    dragActive = true;
+    container.classList.add('is-dragging');
+    prevPinchDist = activePointers.size >= 2 ? getPinchDistance() : null;
   });
 
   canvas.addEventListener('pointermove', (e) => {
-    const rect = canvasWrap.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+    const prev = activePointers.get(e.pointerId);
+    if (dragActive && prev) {
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    if (isTouchPointer && !gestureLocked && e.buttons !== 0) {
-      const dxAbs = Math.abs(e.clientX - startX);
-      const dyAbs = Math.abs(e.clientY - startY);
-      if (dxAbs > dyAbs && dxAbs > 6) {
-        gestureLocked = true;
-        dragActive = true;
-        lastPointerX = e.clientX;
-        container.classList.add('is-dragging');
-      } else if (dyAbs > dxAbs && dyAbs > 6) {
-        return;
+      if (activePointers.size >= 2) {
+        const dist = getPinchDistance();
+        if (dist !== null && prevPinchDist !== null) {
+          const delta = dist - prevPinchDist;
+          zoomOffsetZ = THREE.MathUtils.clamp(
+            zoomOffsetZ - delta * 0.0085,
+            1.95 - baseCamZ,
+            4.25 - baseCamZ
+          );
+          camera.position.z = THREE.MathUtils.clamp(baseCamZ + zoomOffsetZ, 1.95, 4.25);
+        }
+        prevPinchDist = dist;
+      } else {
+        dragOffsetY += dx * 0.013;
+        dragTiltX = THREE.MathUtils.clamp(dragTiltX + dy * 0.009, -0.58, 0.58);
+        targetRotY = -0.18 + dragOffsetY;
+        targetTiltX = dragTiltX;
+      }
+      return;
+    }
+
+    if (!dragActive && !reducedMotion && e.pointerType === 'mouse') {
+      const rect = canvasWrap.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+      targetRotY = -0.18 + nx * 0.42 + dragOffsetY;
+      targetTiltX = THREE.MathUtils.clamp(dragTiltX + ny * 0.14, -0.58, 0.58);
+    }
+  });
+
+  const releasePointer = (e: PointerEvent) => {
+    activePointers.delete(e.pointerId);
+    if (canvas.hasPointerCapture?.(e.pointerId)) {
+      try {
+        canvas.releasePointerCapture(e.pointerId);
+      } catch {
+        // Already released
       }
     }
-
-    if (dragActive) {
-      const dx = e.clientX - lastPointerX;
-      lastPointerX = e.clientX;
-      dragOffsetY += dx * 0.012;
-      targetRotY = -0.18 + dragOffsetY;
-    } else if (!reducedMotion && e.pointerType === 'mouse') {
-      targetRotY = -0.18 + nx * 0.42 + dragOffsetY;
-      targetTiltX = 0.04 + ny * 0.14;
+    if (activePointers.size < 2) prevPinchDist = null;
+    if (activePointers.size === 0) {
+      dragActive = false;
+      container.classList.remove('is-dragging');
     }
+  };
+
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('lostpointercapture', releasePointer);
+  window.addEventListener('pointerup', (e) => {
+    if (activePointers.has(e.pointerId)) releasePointer(e);
+  });
+  window.addEventListener('pointercancel', (e) => {
+    if (activePointers.has(e.pointerId)) releasePointer(e);
+  });
+  window.addEventListener('blur', () => {
+    activePointers.clear();
+    prevPinchDist = null;
+    dragActive = false;
+    container.classList.remove('is-dragging');
   });
 
-  const endDrag = () => {
-    dragActive = false;
-    gestureLocked = false;
-    container.classList.remove('is-dragging');
-  };
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
-
-  resetBtn?.addEventListener('click', () => {
+  function resetHeroView(): void {
     dragOffsetY = 0;
+    dragTiltX = 0.04;
+    zoomOffsetZ = 0;
     targetRotY = -0.18;
     targetTiltX = 0.04;
-  });
+    camera.position.z = baseCamZ;
+  }
+
+  resetBtn?.addEventListener('click', resetHeroView);
 
   // Switcher pills
   switcherBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       switcherBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      dragOffsetY = 0;
-      targetRotY = -0.18;
-      targetTiltX = 0.04;
+      resetHeroView();
       loadHeroModel(
         btn.dataset.heroModel || '',
         btn.dataset.title,
@@ -335,7 +386,8 @@ export function initHero3DStage(): void {
         modelPivot.rotation.y += (desiredY - modelPivot.rotation.y) * 0.065;
         modelPivot.rotation.x += (targetTiltX - modelPivot.rotation.x) * 0.065;
       } else {
-        modelPivot.rotation.y += (dragOffsetY - 0.22 - modelPivot.rotation.y) * 0.1;
+        modelPivot.rotation.y += (targetRotY - modelPivot.rotation.y) * 0.22;
+        modelPivot.rotation.x += (targetTiltX - modelPivot.rotation.x) * 0.22;
       }
     }
     renderer.render(scene, camera);
