@@ -58,6 +58,9 @@ function initViewerInstance(root: HTMLElement): void {
       fallbackImg.src = fallbackSrc;
       fallbackImg.alt = name;
     }
+    if (canvas && name) {
+      canvas.setAttribute('aria-label', `Interactive 3D model of ${name}`);
+    }
     if (detailLink && slug) detailLink.href = `/products/${slug}/`;
     if (quoteLink && name) {
       quoteLink.href = `/contact/?product=${encodeURIComponent(name)}&type=Quote#enquiry-form`;
@@ -93,10 +96,16 @@ function initViewerInstance(root: HTMLElement): void {
     scene.environment = envTex;
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-    const defaultCamPos = new THREE.Vector3(0.35, 0.25, 3.25);
+    const defaultCamPos = new THREE.Vector3(0.3, 0.22, isMobile ? 2.95 : 3.25);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, canvas!);
+    // Preserve native vertical page scrolling while enabling 1-finger swipe rotate and 2-finger pinch zoom
+    canvas!.style.touchAction = 'pan-y';
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_ROTATE,
+    };
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
     controls.enablePan = false;
@@ -177,7 +186,7 @@ function initViewerInstance(root: HTMLElement): void {
       if (!renderer) return;
       const rect = stage!.getBoundingClientRect();
       const w = Math.max(240, Math.round(rect.width));
-      const h = Math.max(280, Math.round(rect.height));
+      const h = Math.max(220, Math.round(rect.height));
       if (Math.abs(w - lastW) <= 1 && Math.abs(h - lastH) <= 1) return;
       lastW = w;
       lastH = h;
@@ -245,6 +254,7 @@ function initViewerInstance(root: HTMLElement): void {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       visObserver.disconnect();
+      disposeObject3D(modelGroup);
       controls.dispose();
       pmrem.dispose();
       envTex.dispose();

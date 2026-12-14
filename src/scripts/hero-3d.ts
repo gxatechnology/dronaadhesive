@@ -65,6 +65,7 @@ export function initHero3DStage(): void {
 
   if (!container || !canvas) return;
 
+  const canvasWrap = canvas.parentElement || container;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSmallScreen = window.innerWidth < 768;
 
@@ -146,6 +147,7 @@ export function initHero3DStage(): void {
   const modelPivot = new THREE.Group();
   scene.add(modelPivot);
 
+  const resetBtn = document.getElementById('heroResetBtn');
   const loader = new GLTFLoader();
   let currentModel: THREE.Object3D | null = null;
   let loadToken = 0;
@@ -156,6 +158,10 @@ export function initHero3DStage(): void {
 
     if (fallbackImg && fallbackSrc) {
       fallbackImg.src = fallbackSrc;
+      if (title) fallbackImg.alt = title;
+    }
+    if (title) {
+      canvas!.setAttribute('aria-label', `Interactive 3D model of ${title}`);
     }
     if (activeTitleEl && title) activeTitleEl.textContent = title;
     if (activeMetaEl && meta) activeMetaEl.textContent = meta;
@@ -193,52 +199,90 @@ export function initHero3DStage(): void {
   let lastW = 0;
   let lastH = 0;
   function resize(): void {
-    const rect = container!.getBoundingClientRect();
-    const w = Math.max(260, Math.round(rect.width));
-    const h = Math.max(300, Math.round(rect.height));
+    const rect = canvasWrap.getBoundingClientRect();
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(200, Math.round(rect.height));
     if (Math.abs(w - lastW) <= 1 && Math.abs(h - lastH) <= 1) return;
     lastW = w;
     lastH = h;
-    camera.aspect = w / h;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    camera.position.z = isSmallScreen ? (aspect > 1.25 ? 2.68 : 2.95) : aspect < 1.05 ? 3.25 : 3.0;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
 
   resize();
   const ro = new ResizeObserver(() => requestAnimationFrame(resize));
-  ro.observe(container);
+  ro.observe(canvasWrap);
 
-  // Pointer parallax + interactive drag rotation on the hero stage
+  // Pointer parallax + scroll-safe horizontal touch rotation on the hero canvas
   let targetTiltX = 0.04;
   let targetRotY = -0.18;
   let dragActive = false;
+  let gestureLocked = false;
+  let isTouchPointer = false;
+  let startX = 0;
+  let startY = 0;
   let lastPointerX = 0;
   let dragOffsetY = 0;
 
-  container.addEventListener('pointermove', (e) => {
-    const rect = container.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+  canvas.addEventListener('pointerdown', (e) => {
+    isTouchPointer = e.pointerType === 'touch';
+    startX = e.clientX;
+    startY = e.clientY;
+    lastPointerX = e.clientX;
+    if (isTouchPointer) {
+      dragActive = false;
+      gestureLocked = false;
+    } else {
+      dragActive = true;
+      gestureLocked = true;
+      container.classList.add('is-dragging');
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvasWrap.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+
+    if (isTouchPointer && !gestureLocked && e.buttons !== 0) {
+      const dxAbs = Math.abs(e.clientX - startX);
+      const dyAbs = Math.abs(e.clientY - startY);
+      if (dxAbs > dyAbs && dxAbs > 6) {
+        gestureLocked = true;
+        dragActive = true;
+        lastPointerX = e.clientX;
+        container.classList.add('is-dragging');
+      } else if (dyAbs > dxAbs && dyAbs > 6) {
+        return;
+      }
+    }
 
     if (dragActive) {
       const dx = e.clientX - lastPointerX;
       lastPointerX = e.clientX;
-      dragOffsetY += dx * 0.011;
-    } else if (!reducedMotion) {
+      dragOffsetY += dx * 0.012;
+      targetRotY = -0.18 + dragOffsetY;
+    } else if (!reducedMotion && e.pointerType === 'mouse') {
       targetRotY = -0.18 + nx * 0.42 + dragOffsetY;
       targetTiltX = 0.04 + ny * 0.14;
     }
   });
 
-  container.addEventListener('pointerdown', (e) => {
-    dragActive = true;
-    lastPointerX = e.clientX;
-    container.classList.add('is-dragging');
-  });
-
-  window.addEventListener('pointerup', () => {
+  const endDrag = () => {
     dragActive = false;
+    gestureLocked = false;
     container.classList.remove('is-dragging');
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  resetBtn?.addEventListener('click', () => {
+    dragOffsetY = 0;
+    targetRotY = -0.18;
+    targetTiltX = 0.04;
   });
 
   // Switcher pills
@@ -302,6 +346,7 @@ export function initHero3DStage(): void {
     cancelAnimationFrame(rafId);
     ro.disconnect();
     io.disconnect();
+    disposeObject3D(modelPivot);
     pmrem.dispose();
     envTex.dispose();
     renderer.dispose();
@@ -387,8 +432,8 @@ export function initScroll3DStory(): void {
   let sLastH = 0;
   function resize(): void {
     const rect = stage!.getBoundingClientRect();
-    const w = Math.max(260, Math.round(rect.width));
-    const h = Math.max(300, Math.round(rect.height));
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(220, Math.round(rect.height));
     if (Math.abs(w - sLastW) <= 1 && Math.abs(h - sLastH) <= 1) return;
     sLastW = w;
     sLastH = h;
@@ -486,6 +531,7 @@ export function initScroll3DStory(): void {
     mm.revert();
     ro.disconnect();
     io.disconnect();
+    disposeObject3D(pivot);
     pmrem.dispose();
     envTex.dispose();
     renderer.dispose();

@@ -54,19 +54,31 @@ const scrollStorySteps = [
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <div class="container hero-3d__layout">
       <div class="hero-3d__copy">
+        <span class="hero-eyebrow-mobile">COLMET&reg; &middot; ISO 9001:2015 Certified &middot; New Delhi</span>
+
         <div class="hero-badges">
           <span class="badge badge--accent">ISO 9001:2015 Certified</span>
           <span class="badge badge--brand">Formulated per BIS IS 15477:2019</span>
         </div>
 
         <h1>
-          Industrial <span class="text-accent">Tile Adhesives</span> &amp; Construction Chemistry
+          <span class="hero-copy-desktop">
+            Industrial <span class="text-accent">Tile Adhesives</span> &amp; Construction Chemistry
+          </span>
+          <span class="hero-copy-mobile">
+            Engineered to <span class="text-accent">Build Better.</span>
+          </span>
         </h1>
 
         <p class="hero-lead">
-          Manufactured in Mundka, New Delhi by <strong>{COMPANY.legalName}</strong> under the registered{' '}
-          <strong>{COMPANY.brand}&reg;</strong> brand. Inspect our polymer-modified adhesives, epoxy grouts, and
-          waterproofing systems in real-time 3D.
+          <span class="hero-copy-desktop">
+            Manufactured in Mundka, New Delhi by <strong>{COMPANY.legalName}</strong> under the registered{' '}
+            <strong>{COMPANY.brand}&reg;</strong> brand. Inspect our polymer-modified adhesives, epoxy grouts, and
+            waterproofing systems in real-time 3D.
+          </span>
+          <span class="hero-copy-mobile">
+            Discover <strong>COLMET</strong> tile adhesives and construction solutions in interactive 3D.
+          </span>
         </p>
 
         <div class="hero-actions">
@@ -80,7 +92,7 @@ const scrollStorySteps = [
             href={buildWhatsAppUrl('Hello Drona Adhesives team, I need product pricing and TDS information for COLMET.')}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--whatsapp"
+            class="btn btn--whatsapp hero-wa-desktop"
           >
             <Icon name="whatsapp" size={17} /> WhatsApp Sales
           </a>
@@ -109,8 +121,14 @@ const scrollStorySteps = [
       <div class="hero-3d__stage-col">
         <div class="hero-stage-card" id="hero3dStage" data-mode="3d">
           <div class="hero-stage-hud">
-            <span class="hud-pill">Interactive WebGL · Move Cursor or Drag</span>
-            <span class="hud-sku" id="heroActiveModelMeta">20 kg bag · Tile Adhesives</span>
+            <span class="hud-pill hud-pill--desktop">Interactive WebGL · Move Cursor or Drag</span>
+            <span class="hud-pill hud-pill--mobile">Drag to rotate</span>
+            <div class="hero-stage-hud-right">
+              <span class="hud-sku" id="heroActiveModelMeta">20 kg bag · Tile Adhesives</span>
+              <button type="button" class="hero-reset-btn" id="heroResetBtn" aria-label="Reset 3D hero rotation">
+                Reset
+              </button>
+            </div>
           </div>
 
           <div class="hero-canvas-wrap">
@@ -372,6 +390,32 @@ const scrollStorySteps = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  .hero-eyebrow-mobile,
+  .hero-copy-mobile,
+  .hud-pill--mobile {
+    display: none;
+  }
+  .hero-stage-hud-right {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hero-reset-btn {
+    min-height: 26px;
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .hero-reset-btn:hover {
+    border-color: #fb923c;
+    color: #ffffff;
+  }
   .hero-badges {
     display: flex;
     flex-wrap: wrap;
@@ -408,11 +452,6 @@ const scrollStorySteps = [
     padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     margin: 0;
-  }
-  @media (max-width: 680px) {
-    .hero-facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   .hero-facts dt {
     font-size: 0.72rem;
@@ -539,6 +578,131 @@ const scrollStorySteps = [
     border-color: var(--accent);
     color: #ffffff;
   }
+  @media (max-width: 768px) {
+    .hero-3d {
+      padding-block: 0.75rem 1.5rem;
+    }
+    .hero-3d__layout {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .hero-3d__copy {
+      display: contents;
+    }
+    .hero-eyebrow-mobile {
+      display: block;
+      order: 1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fb923c;
+    }
+    .hero-3d h1 {
+      order: 2;
+      font-size: clamp(1.65rem, 7.2vw, 2.25rem);
+      line-height: 1.05;
+      margin-bottom: 0;
+    }
+    .hero-copy-desktop,
+    .hud-pill--desktop {
+      display: none;
+    }
+    .hero-copy-mobile,
+    .hud-pill--mobile {
+      display: inline;
+    }
+    .hero-lead {
+      order: 3;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin-bottom: 0.1rem;
+      max-width: none;
+    }
+    .hero-3d__stage-col {
+      order: 4;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+    .hero-stage-card {
+      padding: 0.55rem 0.65rem;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .hero-stage-hud {
+      flex-wrap: nowrap;
+      gap: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+    .hud-sku {
+      display: none;
+    }
+    .hero-canvas-wrap {
+      height: clamp(210px, 28vh, 255px);
+      min-width: 0;
+      width: 100%;
+    }
+    .hero-stage-footer {
+      padding-top: 0.45rem;
+      gap: 0.35rem;
+      min-width: 0;
+      width: 100%;
+    }
+    .hero-stage-footer strong {
+      font-size: 0.85rem;
+    }
+    .hero-switcher {
+      display: flex;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.15rem;
+    }
+    .hero-switcher::-webkit-scrollbar {
+      display: none;
+    }
+    .hero-switch-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.74rem;
+    }
+    .hero-actions {
+      order: 5;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+    .hero-actions .btn {
+      padding: 0.5rem 0.6rem;
+      font-size: 0.82rem;
+      min-height: 42px;
+      white-space: normal;
+    }
+    .hero-wa-desktop {
+      grid-column: 1 / -1;
+    }
+    .hero-badges {
+      order: 6;
+      margin-top: 0.25rem;
+      margin-bottom: 0.2rem;
+    }
+    .hero-facts {
+      order: 7;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: 0.85rem;
+    }
+  }
 
   /* Scroll-Controlled 3D Engineering Story */
   #scroll3dSection,
@@ -568,12 +732,24 @@ const scrollStorySteps = [
   }
   .scroll-stage-frame {
     position: relative;
-    height: clamp(320px, 40vw, 480px);
+    height: clamp(260px, 38vw, 480px);
     background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eaf0f8 72%, #d6e0ef 100%);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-md);
+  }
+  @media (max-width: 768px) {
+    #scroll3dSection,
+    #showcase-3d {
+      scroll-margin-top: 72px;
+    }
+    .scroll-stage-frame {
+      height: clamp(235px, 34vh, 290px);
+    }
+    .story-step {
+      padding: 1rem 1.1rem;
+    }
   }
   .scroll-stage-hud {
     position: absolute;

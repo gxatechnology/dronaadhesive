@@ -74,6 +74,14 @@ const isActive = (href: string) => {
     </nav>
 
     <div class="header-cta">
+      <a
+        href={COMPANY.phones[0].href}
+        class="header-call-btn"
+        aria-label={`Call ${COMPANY.phones[0].display}`}
+      >
+        <Icon name="phone" size={16} />
+        <span>Call</span>
+      </a>
       <a href="/contact/#enquiry-form" class="btn btn--primary btn--sm">Request Quote</a>
       <button
         type="button"
@@ -268,6 +276,23 @@ const isActive = (href: string) => {
     gap: 0.65rem;
     flex-shrink: 0;
   }
+  .header-call-btn {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0.45rem 0.72rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .header-call-btn:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+  }
   .nav-toggle {
     display: none;
     align-items: center;
@@ -322,11 +347,36 @@ const isActive = (href: string) => {
       display: inline-flex;
     }
   }
+  @media (max-width: 768px) {
+    .topbar {
+      display: none;
+    }
+    .header-inner {
+      min-height: 64px;
+    }
+    .brand-link img {
+      height: 36px;
+    }
+    .brand-sub {
+      font-size: 0.6rem;
+    }
+  }
   @media (max-width: 680px) {
     .hide-sm {
       display: none;
     }
     .header-cta .btn {
+      display: none;
+    }
+    .header-call-btn {
+      display: inline-flex;
+    }
+    .brand-link img {
+      height: 34px;
+    }
+  }
+  @media (max-width: 379px) {
+    .brand-sub {
       display: none;
     }
   }

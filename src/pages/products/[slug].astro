@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import Accordion from '../../components/Accordion.astro';
 import Icon from '../../components/Icon.astro';
 import { COMPANY, buildWhatsAppUrl } from '../../data/company';
 import { PRODUCTS, getRelatedProducts, type Product } from '../../data/products';
@@ -30,6 +31,21 @@ const waTdsUrl = buildWhatsAppUrl(
 );
 const quoteFormUrl = `/contact/?product=${encodeURIComponent(product.name)}&type=Quote#enquiry-form`;
 const tdsFormUrl = `/contact/?product=${encodeURIComponent(product.name)}&type=Technical#enquiry-form`;
+
+const guidanceItems = [
+  {
+    question: `Substrate & Application Suitability — ${product.name}`,
+    answer: `Recommended application: ${product.applicationDetail}. Shade / variant: ${product.variant}. Standard pack supply: ${product.packaging}.`,
+  },
+  {
+    question: 'Official Technical Data Sheet (TDS) & Test Values',
+    answer: `Open time, adjustability, pot life, coverage per m², and laboratory test data are supplied directly on request by Drona Adhesives Private Limited to guarantee the current approved specification revision for ${product.name}.`,
+  },
+  {
+    question: 'Bulk Supply, Dealership & Dispatch',
+    answer: `Dispatched from Mundka, New Delhi (Plot No. 648/1, Saini Vihar) by ISO 9001:2015 certified Drona Adhesives Private Limited (${COMPANY.phones[0].display}).`,
+  },
+];
 
 const productSchema = [
   {
@@ -155,6 +171,9 @@ const productSchema = [
             </tbody>
           </table>
         </div>
+
+        <h2 class="mt-lg">Application &amp; Supply Guidance</h2>
+        <Accordion items={guidanceItems} />
       </div>
 
       <aside class="card tds-panel">
@@ -354,6 +373,30 @@ const productSchema = [
     flex-direction: column;
     gap: 0.65rem;
     margin-top: 0.35rem;
+  }
+  @media (max-width: 680px) {
+    .product-media-panel {
+      padding: 0.9rem;
+    }
+    .product-media-panel img {
+      max-height: 230px;
+      max-width: 240px;
+    }
+    .product-cta-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+    .product-cta-group .btn {
+      width: 100%;
+    }
+    .feature-list li {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.92rem;
+    }
+    .tds-panel {
+      padding: 1.15rem;
+    }
   }
   .tds-note {
     font-size: 0.8rem;
