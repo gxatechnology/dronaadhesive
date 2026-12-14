@@ -38,16 +38,16 @@ const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
       </div>
 
       <div class="viewer-loading" data-viewer-loading>
-        <span>Loading compressed 3D GLB model...</span>
+        <span>Loading 3D product view...</span>
       </div>
 
       <div class="viewer-hud-top">
-        <span class="badge badge--brand viewer-hint-desktop">Drag to Rotate · Scroll to Zoom</span>
-        <span class="badge badge--brand viewer-hint-mobile">Drag to rotate · Pinch to zoom</span>
+        <span class="badge badge--brand viewer-hint-desktop">Drag to Rotate</span>
+        <span class="badge badge--brand viewer-hint-mobile">Drag to Rotate</span>
         <div class="viewer-controls">
           <button type="button" class="ctrl-btn" data-viewer-reset>Reset View</button>
           <button type="button" class="ctrl-btn" data-viewer-autospin aria-pressed="true">Pause Spin</button>
-          <button type="button" class="ctrl-btn" data-viewer-mode-toggle aria-pressed="false">2D Pack View</button>
+          <button type="button" class="ctrl-btn" data-viewer-mode-toggle aria-pressed="false">Product Image</button>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@ const activeModel = models.find((m) => m.slug === initialSlug) || models[0];
       </div>
 
       <div class="viewer-switcher">
-        <span class="switcher-label">Select 3D Packaging Model ({models.length} GLB Assets):</span>
+        <span class="switcher-label">Select Product View:</span>
         <div class="switcher-grid" role="group" aria-label="Switch 3D product model">
           {models.map((item) => (
             <button

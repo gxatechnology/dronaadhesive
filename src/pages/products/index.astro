@@ -20,7 +20,7 @@ const subCategories = [
 
 <BaseLayout
   title="COLMET Products Catalogue | Tile Adhesives, Epoxy Grouts & Construction Chemicals"
-  description="Browse all 19 verified COLMET products manufactured by Drona Adhesives Private Limited: Type 1-4 tile adhesives, marble adhesives, epoxy grouts, AAC block adhesive, and waterproofing chemicals."
+  description="Browse the complete COLMET product range manufactured by Drona Adhesives Private Limited: Type 1-4 tile adhesives, marble adhesives, epoxy grouts, AAC block adhesive, and waterproofing chemicals."
   canonicalPath="/products/"
 >
   <section class="page-banner">
@@ -29,8 +29,8 @@ const subCategories = [
       <span class="kicker">COLMET® Product Portfolio</span>
       <h1>Complete Construction Chemicals &amp; Tile Adhesive Catalogue</h1>
       <p>
-        Filter all {PRODUCTS.length} verified COLMET formulations by category, application, or product code. Every
-        product links to its dedicated specification and TDS enquiry page.
+        Filter COLMET formulations by category, application, or product code. Every product links to its dedicated
+        specification and Technical Data Sheet enquiry page.
       </p>
     </div>
   </section>
@@ -61,17 +61,17 @@ const subCategories = [
 
         <div class="chip-row" role="group" aria-label="Filter products by category">
           <button type="button" class="filter-chip is-active" data-filter="all">
-            All Products ({PRODUCTS.length})
+            All Products
           </button>
           {PRODUCT_CATEGORIES.map((cat) => (
             <button type="button" class="filter-chip" data-filter={cat.id}>
-              {cat.label} ({cat.count})
+              {cat.label}
             </button>
           ))}
         </div>
 
         <div class="results-bar">
-          <span id="resultsCount" aria-live="polite">Showing {PRODUCTS.length} of {PRODUCTS.length} products</span>
+          <span id="resultsCount" aria-live="polite">Showing all products</span>
           <button type="button" id="resetFiltersBtn" class="reset-link" hidden>Reset filters</button>
         </div>
       </div>
@@ -85,7 +85,7 @@ const subCategories = [
       <div class="empty-state card" id="emptyState" hidden>
         <h3>No matching COLMET products found</h3>
         <p>Try clearing your search term or switching back to all categories.</p>
-        <button type="button" id="emptyResetBtn" class="btn btn--primary btn--sm">Show All {PRODUCTS.length} Products</button>
+        <button type="button" id="emptyResetBtn" class="btn btn--primary btn--sm">Show All Products</button>
       </div>
     </div>
   </section>
@@ -119,7 +119,10 @@ const subCategories = [
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${visible} of ${cards.length} products`;
+      const hasFilters = activeCat !== 'all' || subCat !== 'all' || Boolean(query);
+      countEl.textContent = hasFilters
+        ? `Showing ${visible} matching ${visible === 1 ? 'product' : 'products'}`
+        : 'Showing all products';
     }
     if (emptyState) {
       emptyState.hidden = visible > 0;

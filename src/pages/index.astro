@@ -25,28 +25,28 @@ const scrollStorySteps = [
   },
   {
     code: '02',
-    title: 'Sculpted Woven Polypropylene Packaging',
+    title: 'Woven Polypropylene Packaging',
     subtitle: '20 kg & 25 kg Site-Ready Moisture Protection',
-    body: 'Consistent batch weight and durable industrial bag construction engineered for safe warehouse stacking and pan-India freight dispatch.',
+    body: 'Consistent batch weight and durable industrial bag construction built for safe warehouse stacking and pan-India dispatch.',
   },
   {
     code: '03',
-    title: 'Verified Corporate & ISO 9001:2015 Traceability',
-    subtitle: 'Certificate No. KDACQ202511060 · CIN U24100DL2010PTC208183',
-    body: 'Every COLMET bag carries clear manufacturer identification from Drona Adhesives Private Limited, with products formulated in accordance with BIS IS 15477:2019.',
+    title: 'ISO 9001:2015 Traceability & Quality Control',
+    subtitle: 'Certificate No. KDACQ202511060 · New Delhi Facility',
+    body: 'Every COLMET bag carries clear manufacturer identification from Drona Adhesives Private Limited, with formulations developed in accordance with BIS IS 15477:2019.',
   },
   {
     code: '04',
-    title: 'Integrated 19-SKU Construction System',
+    title: 'Integrated Construction Chemical System',
     subtitle: 'Adhesives, Epoxy Grouts, Primers & Waterproofing',
-    body: 'Pair Type 1–4 tile adhesives with Back Tile Primer XD-P15, Type-5 Epoxy Grout XDR300R2T, and SBR Latex WP-111 for complete system compatibility.',
+    body: 'Pair Type 1–4 tile adhesives with Back Tile Primer XD-P15, Type-5 Epoxy Grout XDR300R2T, and SBR Latex WP-111 for complete site compatibility.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Tile Adhesive Manufacturer in Delhi, India | Drona Adhesives Private Limited — COLMET 3D"
-  description="Interactive 3D showcase for Drona Adhesives Private Limited (COLMET brand): ISO 9001:2015 certified manufacturer of tile adhesives, marble adhesives, epoxy grouts, and waterproofing chemicals in Mundka, New Delhi."
+  title="Tile Adhesive Manufacturer in Delhi, India | Drona Adhesives Private Limited — COLMET"
+  description="Explore COLMET tile adhesives, marble adhesives, epoxy grouts, and waterproofing chemicals manufactured by ISO 9001:2015 certified Drona Adhesives Private Limited in Mundka, New Delhi."
   canonicalPath="/"
 >
   <!-- 1. Interactive WebGL 3D Hero -->
@@ -74,7 +74,7 @@ const scrollStorySteps = [
           <span class="hero-copy-desktop">
             Manufactured in Mundka, New Delhi by <strong>{COMPANY.legalName}</strong> under the registered{' '}
             <strong>{COMPANY.brand}&reg;</strong> brand. Inspect our polymer-modified adhesives, epoxy grouts, and
-            waterproofing systems in real-time 3D.
+            waterproofing systems interactively in 3D.
           </span>
           <span class="hero-copy-mobile">
             Discover <strong>COLMET</strong> tile adhesives and construction solutions in interactive 3D.
@@ -83,10 +83,10 @@ const scrollStorySteps = [
 
         <div class="hero-actions">
           <a href="#showcase-3d" class="btn btn--primary">
-            Inspect 3D Models <Icon name="layers" size={17} />
+            Explore Products in 3D <Icon name="layers" size={17} />
           </a>
           <a href="/products/" class="btn btn--outline-light">
-            Explore {PRODUCTS.length} Products <Icon name="arrow-right" size={17} />
+            Explore Products <Icon name="arrow-right" size={17} />
           </a>
           <a
             href={buildWhatsAppUrl('Hello Drona Adhesives team, I need product pricing and TDS information for COLMET.')}
@@ -104,16 +104,16 @@ const scrollStorySteps = [
             <dd>Mundka, New Delhi</dd>
           </div>
           <div>
-            <dt>Verified Portfolio</dt>
-            <dd>{PRODUCTS.length} COLMET SKUs</dd>
+            <dt>Product Portfolio</dt>
+            <dd>Complete Product Range</dd>
           </div>
           <div>
             <dt>Quality Standard</dt>
             <dd>ISO 9001:2015 (KVQA)</dd>
           </div>
           <div>
-            <dt>Incorporated</dt>
-            <dd>2010 (CIN Verified)</dd>
+            <dt>Established</dt>
+            <dd>Since 2010</dd>
           </div>
         </dl>
       </div>
@@ -121,8 +121,8 @@ const scrollStorySteps = [
       <div class="hero-3d__stage-col">
         <div class="hero-stage-card" id="hero3dStage" data-mode="3d">
           <div class="hero-stage-hud">
-            <span class="hud-pill hud-pill--desktop">Interactive WebGL · Move Cursor or Drag</span>
-            <span class="hud-pill hud-pill--mobile">Drag to rotate</span>
+            <span class="hud-pill hud-pill--desktop">Drag to Rotate</span>
+            <span class="hud-pill hud-pill--mobile">Drag to Rotate</span>
             <div class="hero-stage-hud-right">
               <span class="hud-sku" id="heroActiveModelMeta">20 kg bag · Tile Adhesives</span>
               <button type="button" class="hero-reset-btn" id="heroResetBtn" aria-label="Reset 3D hero rotation">
@@ -172,15 +172,15 @@ const scrollStorySteps = [
     </div>
   </section>
 
-  <!-- 2. GSAP Scroll-Controlled 3D Engineering Story -->
+  <!-- 2. Scroll-Controlled 3D Product Overview -->
   <section class="section scroll-story-section" id="scroll3dSection">
     <div class="container">
       <div class="section-header">
-        <span class="kicker">360&deg; Scroll Choreography</span>
-        <h2>Inside the COLMET Packaging &amp; Manufacturing Standard</h2>
+        <span class="kicker">360&deg; Product View</span>
+        <h2>Quality Built Into Every COLMET Bag</h2>
         <p>
-          Scroll through the engineering layers below to rotate the 3D adhesive bag from its front specification label
-          to its verified Drona Adhesives corporate imprint.
+          Scroll below to inspect our packaging details, polymer-modified formulations, and manufacturing quality
+          standards from every angle.
         </p>
       </div>
 
@@ -219,19 +219,18 @@ const scrollStorySteps = [
     </div>
   </section>
 
-  <!-- 3. Interactive 3D Product Showcase (Reusable Viewer) -->
+  <!-- 3. Interactive 3D Product Showcase -->
   <section class="section section--alt" id="showcase-3d">
     <div class="container">
       <div class="section-header section-header--split">
         <div>
-          <span class="kicker">Interactive 3D Laboratory</span>
-          <h2>Inspect COLMET Bags &amp; Epoxy Buckets in 3D</h2>
+          <span class="kicker">Explore Our Products in 3D</span>
+          <h2>Discover COLMET Products Up Close</h2>
           <p>
-            Lazy-loaded glTF/GLB packaging models with OrbitControls drag rotation, zoom limits, view reset, and
-            instant 2D fallback mode.
+            Explore our range of tile adhesives, grouts, and construction solutions from every angle.
           </p>
         </div>
-        <a href="/products/" class="btn btn--brand">View All {PRODUCTS.length} Products</a>
+        <a href="/products/" class="btn btn--brand">View All Products</a>
       </div>
 
       <ProductViewer3D initialSlug="colmet-tile-adhesive-type-2-grey" />
@@ -243,18 +242,18 @@ const scrollStorySteps = [
     <div class="container">
       <div class="section-header section-header--split">
         <div>
-          <span class="kicker">Product Architecture</span>
-          <h2>Four Core COLMET Solution Lines</h2>
+          <span class="kicker">Product Range</span>
+          <h2>Core COLMET Solution Lines</h2>
           <p>Formulations spanning 250 gm waterproofing repair bottles to 25 kg masonry and flooring bags.</p>
         </div>
-        <a href="/products/" class="btn btn--outline">Open Filterable Catalogue</a>
+        <a href="/products/" class="btn btn--outline">View Product Catalogue</a>
       </div>
 
       <div class="grid grid--4">
         {PRODUCT_CATEGORIES.map((cat) => (
           <a href={`/products/?category=${cat.id}`} class="card cat-card">
             <div class="cat-card__top">
-              <span class="badge badge--brand">{cat.count} Products</span>
+              <span class="badge badge--brand">COLMET Line</span>
               <Icon name="layers" size={20} />
             </div>
             <h3>{cat.label}</h3>
@@ -273,11 +272,11 @@ const scrollStorySteps = [
     <div class="container">
       <div class="section-header section-header--split">
         <div>
-          <span class="kicker">Verified Catalogue Highlights</span>
-          <h2>High-Demand COLMET Formulations</h2>
-          <p>Authentic product packaging, verified specifications, and direct technical data sheet enquiry.</p>
+          <span class="kicker">Featured Formulations</span>
+          <h2>High-Demand COLMET Products</h2>
+          <p>Authentic product packaging, technical attributes, and direct Technical Data Sheet support.</p>
         </div>
-        <a href="/products/" class="btn btn--brand">Search All {PRODUCTS.length} Products</a>
+        <a href="/products/" class="btn btn--brand">View All Products</a>
       </div>
 
       <div class="grid grid--3">
@@ -334,7 +333,7 @@ const scrollStorySteps = [
         <div class="card support-card">
           <div class="support-icon"><Icon name="truck" size={24} /></div>
           <h3>Dealers &amp; Distributors</h3>
-          <p>Partner directly with Drona Adhesives Private Limited to stock the 19-SKU COLMET adhesive and chemical range.</p>
+          <p>Partner directly with Drona Adhesives Private Limited to stock the complete COLMET adhesive and chemical range.</p>
           <a href="/dealers/" class="btn btn--primary btn--sm">Apply for Dealership</a>
         </div>
 

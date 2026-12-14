@@ -447,9 +447,9 @@ export function initScroll3DStory(): void {
 
   const stageLabels = [
     'Front Label · IS 15477:2019 & Type-2 Grey',
-    '3D Gusset Profile · Woven Polypropylene Finish',
+    'Side Profile · Woven Polypropylene Packaging',
     'Back Imprint · ISO 9001:2015 & Mundka Facility',
-    '360° Complete System Architecture',
+    'Complete System Overview · Adhesive & Chemical Line',
   ];
 
   // GSAP ScrollTrigger choreography (respects reduced motion cleanly)

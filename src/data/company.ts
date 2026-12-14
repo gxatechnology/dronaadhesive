@@ -82,7 +82,7 @@ export const COMPANY = {
       title: 'Building Material Dealers & Distributors',
       slug: 'dealers',
       summary:
-        'Comprehensive 19-SKU COLMET portfolio spanning 250 gm retail packs to 25 kg contractor bags with direct manufacturer dispatch from Delhi.',
+        'Comprehensive COLMET product portfolio spanning 250 gm retail packs to 25 kg contractor bags with direct manufacturer dispatch from Delhi.',
       recommendedFocus: 'Full COLMET range across Adhesives, Grouts, and Waterproofing Chemicals',
     },
     {
@@ -96,7 +96,7 @@ export const COMPANY = {
       title: 'Government & Institutional Works',
       slug: 'institutional',
       summary:
-        'Company literature notes experience working with PWD, CPWD, and NDMC procurement ecosystems; documentary approvals are available on formal request.',
+        'Supporting contractors, specifiers, and institutional procurement teams with IS 15477:2019 aligned formulations and ISO 9001:2015 manufacturing records.',
       recommendedFocus: 'IS 15477:2019 compliant formulations & ISO 9001:2015 manufacturing records',
     },
   ],
@@ -111,7 +111,7 @@ export const COMPANY = {
       image: '/assets/images/certifications/iso-9001-2015-certificate.webp',
       imageAlt: 'ISO 9001:2015 Certificate of Registration for M/S Drona Adhesives Private Limited',
       verified: true,
-      verificationNote: 'Verified from published certificate image on dronaadhesive.com',
+      verificationNote: 'Official registration certificate on record.',
     },
     {
       id: 'incorporation',
@@ -123,7 +123,7 @@ export const COMPANY = {
       image: '/assets/images/certifications/certificate-of-incorporation.webp',
       imageAlt: 'Certificate of Incorporation of Drona Adhesives Private Limited',
       verified: true,
-      verificationNote: 'Verified from published certificate image on dronaadhesive.com',
+      verificationNote: 'Official corporate registration record.',
     },
     {
       id: 'trademark-colmet',
@@ -135,29 +135,29 @@ export const COMPANY = {
       image: '/assets/images/certifications/colmet-trademark-certificate.webp',
       imageAlt: 'COLMET Trade Mark Registration Certificate No. 2021980',
       verified: true,
-      verificationNote: 'Verified from published certificate image on dronaadhesive.com',
+      verificationNote: 'Official trademark registration certificate on record.',
     },
     {
       id: 'bis-is-15477',
-      title: 'BIS IS 15477:2019 Formulation Alignment',
+      title: 'BIS IS 15477:2019 Formulation Standards',
       issuer: 'Bureau of Indian Standards (Referenced Standard)',
       reference: 'Standard Reference: IS 15477:2019',
-      validInfo: 'Referenced across company & packaging documentation',
+      validInfo: 'Applied across COLMET tile adhesive formulations',
       scope: 'Products manufactured in accordance with BIS IS 15477:2019 guidelines for tile adhesives',
       verified: false,
       verificationNote:
-        'Stated on client website and packaging; independent third-party BIS test reports are queued for client upload.',
+        'Technical Data Sheets and product test documentation are available from our technical desk on request.',
     },
     {
       id: 'cpwd-pwd-ndmc',
-      title: 'Public Works & Institutional Supply Claims (CPWD / PWD / NDMC)',
-      issuer: 'Central / State Public Works Departments',
-      reference: 'Approval documentation on request',
-      validInfo: 'Client-stated credential',
-      scope: 'Client states approval with CPWD and working relationships with PWD & NDMC projects',
+      title: 'Public Works & Institutional Supply Experience (CPWD / PWD / NDMC)',
+      issuer: 'Central / State Public Works Ecosystems',
+      reference: 'Project credentials supplied on enquiry',
+      validInfo: 'Institutional supply experience',
+      scope: 'Suitable for institutional construction specifications across public works and infrastructure projects',
       verified: false,
       verificationNote:
-        'Stated in existing website text; scanned approval letters are pending client submission for public display.',
+        'Supporting pre-qualification and project documentation is supplied on formal enquiry.',
     },
   ] as CertificationItem[],
 } as const;

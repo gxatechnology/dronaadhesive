@@ -216,7 +216,7 @@ function initViewerInstance(root: HTMLElement): void {
       is2DForced = !is2DForced;
       root.dataset.mode = is2DForced ? '2d' : '3d';
       modeBtn.setAttribute('aria-pressed', is2DForced ? 'true' : 'false');
-      modeBtn.textContent = is2DForced ? 'Switch to 3D View' : '2D Pack View';
+      modeBtn.textContent = is2DForced ? '3D Product View' : 'Product Image';
       if (fallbackOverlay) fallbackOverlay.hidden = !is2DForced;
     });
 
