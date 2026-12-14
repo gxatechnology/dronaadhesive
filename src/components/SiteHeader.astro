@@ -164,10 +164,10 @@ const isActive = (href: string) => {
 <style>
   .topbar {
     background: linear-gradient(90deg, var(--brand-deep) 0%, var(--brand-primary) 100%);
-    color: #e2e8f0;
+    color: var(--dark-body);
     font-size: 0.78rem;
     padding-block: 0.45rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 248, 240, 0.08);
   }
   .topbar__inner {
     display: flex;
@@ -200,7 +200,7 @@ const isActive = (href: string) => {
     font-weight: 600;
   }
   .topbar__actions a:hover {
-    color: #fb923c;
+    color: var(--accent-light);
   }
   .site-header {
     position: sticky;

@@ -104,7 +104,7 @@ const currentYear = new Date().getFullYear();
 <style>
   .site-footer {
     background-color: var(--brand-deep);
-    color: #cbd5e1;
+    color: var(--dark-body);
     padding-top: clamp(3rem, 5vw, 4.5rem);
     border-top: 3px solid var(--accent);
   }
@@ -139,14 +139,14 @@ const currentYear = new Date().getFullYear();
     font-size: 0.9rem;
     line-height: 1.6;
     margin-bottom: 1rem;
-    color: #cbd5e1;
+    color: var(--dark-body);
   }
   .footer-meta {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: var(--dark-muted);
   }
   .site-footer h3 {
     color: #ffffff;
@@ -154,7 +154,7 @@ const currentYear = new Date().getFullYear();
     letter-spacing: 0.02em;
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 248, 240, 0.12);
   }
   .footer-links,
   .footer-contact {
@@ -167,14 +167,14 @@ const currentYear = new Date().getFullYear();
     font-size: 0.9rem;
   }
   .footer-links a {
-    color: #cbd5e1;
+    color: var(--dark-body);
   }
   .footer-links a:hover {
     color: #ffffff;
     text-decoration: underline;
   }
   .view-all-link {
-    color: #fb923c !important;
+    color: var(--accent-light) !important;
     font-weight: 600;
   }
   .footer-contact li {
@@ -186,13 +186,13 @@ const currentYear = new Date().getFullYear();
   .footer-contact li :global(svg) {
     flex-shrink: 0;
     margin-top: 0.25rem;
-    color: #fb923c;
+    color: var(--accent-light);
   }
   .footer-contact a {
     color: #ffffff;
   }
   .footer-contact a:hover {
-    color: #fb923c;
+    color: var(--accent-light);
   }
   .footer-actions {
     display: flex;
@@ -201,11 +201,11 @@ const currentYear = new Date().getFullYear();
     margin-top: 1.15rem;
   }
   .footer-bottom {
-    background-color: #070d24;
+    background-color: #100e0c;
     padding-block: 1.1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 248, 240, 0.08);
     font-size: 0.82rem;
-    color: #94a3b8;
+    color: var(--dark-muted);
   }
   .footer-bottom__inner {
     display: flex;
@@ -223,7 +223,7 @@ const currentYear = new Date().getFullYear();
     gap: 1.25rem;
   }
   .footer-legal a {
-    color: #cbd5e1;
+    color: var(--dark-body);
   }
   .footer-legal a:hover {
     color: #ffffff;

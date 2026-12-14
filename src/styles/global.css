@@ -87,7 +87,7 @@ a:hover {
 
 .section--dark {
   background: linear-gradient(155deg, var(--brand-deep) 0%, var(--brand-primary) 100%);
-  color: #e2e8f0;
+  color: var(--dark-body);
 }
 
 h1, h2, h3, h4 {
@@ -142,10 +142,10 @@ h3 {
 }
 
 .section--dark .kicker {
-  color: #fb923c;
+  color: var(--accent-light);
 }
 .section--dark .kicker::before {
-  background-color: #fb923c;
+  background-color: var(--accent-light);
 }
 
 .section-header {
@@ -160,7 +160,7 @@ h3 {
 }
 
 .section--dark .section-header p {
-  color: #cbd5e1;
+  color: var(--dark-body);
 }
 
 .section-header--split {
@@ -232,11 +232,11 @@ h3 {
 }
 
 .btn--whatsapp {
-  background-color: #15803d;
+  background-color: #255d3b;
   color: #ffffff;
 }
 .btn--whatsapp:hover {
-  background-color: #166534;
+  background-color: #1c472d;
   color: #ffffff;
 }
 
@@ -250,6 +250,9 @@ h3 {
 .grid {
   display: grid;
   gap: 1.5rem;
+}
+.grid > * {
+  min-width: 0;
 }
 .grid--2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -290,22 +293,24 @@ h3 {
   letter-spacing: 0.02em;
 }
 .badge--brand {
-  background-color: var(--brand-tint);
-  color: var(--brand-primary);
+  background-color: var(--secondary-tint);
+  color: var(--secondary);
+  border: 1px solid var(--secondary-border);
 }
 .badge--accent {
   background-color: var(--accent-tint);
-  color: #b44308;
+  color: #9e370c;
+  border: 1px solid #f0cab8;
 }
 .badge--verified {
   background-color: var(--success-bg);
   color: var(--success);
-  border: 1px solid #a7f3d0;
+  border: 1px solid #b8d8c2;
 }
 .badge--pending {
   background-color: var(--warning-bg);
   color: var(--warning);
-  border: 1px solid #fde68a;
+  border: 1px solid #ebd19e;
 }
 
 /* Cards */
@@ -354,7 +359,8 @@ h3 {
 
 /* Page Header / Subpage Hero */
 .page-banner {
-  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-primary) 100%);
+  background: radial-gradient(circle at 82% 20%, rgba(200, 75, 23, 0.18), transparent 50%),
+    linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-primary) 100%);
   color: #ffffff;
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
   border-bottom: 3px solid var(--accent);
@@ -364,7 +370,7 @@ h3 {
   margin-bottom: 0.65rem;
 }
 .page-banner p {
-  color: #cbd5e1;
+  color: var(--dark-body);
   max-width: 720px;
   font-size: 1.075rem;
   margin-bottom: 0;
@@ -375,6 +381,10 @@ h3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
+  min-width: 0;
+}
+.form-grid > * {
+  min-width: 0;
 }
 @media (max-width: 680px) {
   .form-grid {
@@ -385,6 +395,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 .form-field--full {
   grid-column: 1 / -1;
@@ -398,6 +409,8 @@ h3 {
 .form-field select,
 .form-field textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0.65rem 0.85rem;
   font-family: var(--font-sans);
@@ -406,14 +419,16 @@ h3 {
   background-color: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
+  accent-color: var(--accent);
+  text-overflow: ellipsis;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--brand-mid);
-  box-shadow: 0 0 0 3px rgba(36, 57, 143, 0.14);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 75, 23, 0.16);
 }
 .form-field input[aria-invalid='true'],
 .form-field select[aria-invalid='true'],

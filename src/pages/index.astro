@@ -363,17 +363,18 @@ const scrollStorySteps = [
   .hero-3d {
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 75% 28%, rgba(36, 57, 143, 0.52), transparent 55%),
-      linear-gradient(150deg, #060b1d 0%, #0d183b 52%, #16265f 100%);
-    color: #e2e8f0;
+    background: radial-gradient(circle at 75% 26%, rgba(200, 75, 23, 0.22), transparent 52%),
+      radial-gradient(circle at 18% 82%, rgba(62, 82, 66, 0.22), transparent 55%),
+      linear-gradient(150deg, #120f0d 0%, #1c1815 54%, #26201b 100%);
+    color: var(--dark-body);
     padding-block: clamp(2.5rem, 5vw, 4.25rem);
     border-bottom: 4px solid var(--accent);
   }
   .hero-grid-bg {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255, 247, 235, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 247, 235, 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
     pointer-events: none;
   }
@@ -406,14 +407,14 @@ const scrollStorySteps = [
     font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 600;
-    color: #e2e8f0;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: var(--dark-body);
+    background: rgba(255, 248, 240, 0.08);
+    border: 1px solid rgba(255, 248, 240, 0.24);
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
   .hero-reset-btn:hover {
-    border-color: #fb923c;
+    border-color: var(--accent-light);
     color: #ffffff;
   }
   .hero-badges {
@@ -423,16 +424,16 @@ const scrollStorySteps = [
     margin-bottom: 1rem;
   }
   .hero-3d h1 {
-    color: #ffffff;
+    color: var(--dark-ink);
     font-size: clamp(2.4rem, 4.9vw, 3.95rem);
     margin-bottom: 1rem;
   }
   .text-accent {
-    color: #fb923c;
+    color: var(--accent-light);
   }
   .hero-lead {
     font-size: 1.07rem;
-    color: #cbd5e1;
+    color: var(--dark-body);
     max-width: 580px;
     margin-bottom: 1.5rem;
   }
@@ -450,14 +451,14 @@ const scrollStorySteps = [
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 248, 240, 0.14);
     margin: 0;
   }
   .hero-facts dt {
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #94a3b8;
+    color: var(--dark-muted);
     margin-bottom: 0.2rem;
   }
   .hero-facts dd {
@@ -468,8 +469,8 @@ const scrollStorySteps = [
   }
 
   .hero-stage-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(11, 19, 50, 0.55) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(255, 248, 240, 0.06) 0%, rgba(18, 15, 13, 0.72) 100%);
+    border: 1px solid rgba(255, 248, 240, 0.16);
     border-radius: var(--radius-lg);
     padding: 1rem;
     backdrop-filter: blur(8px);
@@ -488,15 +489,15 @@ const scrollStorySteps = [
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #fb923c;
-    background: rgba(232, 100, 28, 0.14);
-    border: 1px solid rgba(232, 100, 28, 0.35);
+    color: var(--accent-light);
+    background: rgba(200, 75, 23, 0.18);
+    border: 1px solid rgba(242, 123, 67, 0.42);
     padding: 0.22rem 0.6rem;
     border-radius: var(--radius-sm);
   }
   .hud-sku {
     font-size: 0.78rem;
-    color: #cbd5e1;
+    color: var(--dark-body);
     font-weight: 500;
   }
   .hero-canvas-wrap {
@@ -561,16 +562,16 @@ const scrollStorySteps = [
     min-height: 36px;
     padding: 0.3rem 0.72rem;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
+    border: 1px solid rgba(255, 248, 240, 0.22);
+    background: rgba(255, 248, 240, 0.07);
+    color: var(--dark-body);
     font-family: var(--font-sans);
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
   }
   .hero-switch-pill:hover {
-    border-color: #fb923c;
+    border-color: var(--accent-light);
     color: #ffffff;
   }
   .hero-switch-pill.is-active {
@@ -597,7 +598,7 @@ const scrollStorySteps = [
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #fb923c;
+      color: var(--accent-light);
     }
     .hero-3d h1 {
       order: 2;
@@ -733,7 +734,7 @@ const scrollStorySteps = [
   .scroll-stage-frame {
     position: relative;
     height: clamp(260px, 38vw, 480px);
-    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eaf0f8 72%, #d6e0ef 100%);
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f3efe7 72%, #e4ddd1 100%);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -836,7 +837,7 @@ const scrollStorySteps = [
     color: inherit;
   }
   .cat-card:hover {
-    border-color: var(--brand-mid);
+    border-color: var(--accent);
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
@@ -844,7 +845,7 @@ const scrollStorySteps = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--brand-mid);
+    color: var(--secondary);
   }
   .cat-card h3 {
     margin: 0;
@@ -861,13 +862,13 @@ const scrollStorySteps = [
     gap: 0.35rem;
     font-size: 0.875rem;
     font-weight: 700;
-    color: var(--brand-mid);
+    color: var(--accent);
     margin-top: 0.35rem;
   }
 
   .app-dark-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 248, 240, 0.045);
+    border: 1px solid rgba(255, 248, 240, 0.14);
     border-radius: var(--radius-md);
     padding: 1.5rem;
     display: flex;
@@ -879,7 +880,7 @@ const scrollStorySteps = [
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #fb923c;
+    color: var(--accent-light);
   }
   .app-dark-card h3 {
     margin: 0;
@@ -888,7 +889,7 @@ const scrollStorySteps = [
   .app-dark-card p {
     margin: 0;
     font-size: 0.92rem;
-    color: #cbd5e1;
+    color: var(--dark-body);
     flex: 1;
   }
   .app-tags {
@@ -901,8 +902,8 @@ const scrollStorySteps = [
     font-size: 0.74rem;
     padding: 0.2rem 0.5rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
+    background: rgba(255, 248, 240, 0.08);
+    color: var(--dark-body);
   }
   .app-link {
     display: inline-flex;
@@ -910,7 +911,7 @@ const scrollStorySteps = [
     gap: 0.35rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #fb923c;
+    color: var(--accent-light);
     margin-top: 0.4rem;
   }
   .app-link:hover {
@@ -930,8 +931,9 @@ const scrollStorySteps = [
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-md);
-    background-color: var(--brand-tint);
-    color: var(--brand-primary);
+    background-color: var(--secondary-tint);
+    color: var(--secondary);
+    border: 1px solid var(--secondary-border);
   }
   .support-card h3 {
     margin: 0;

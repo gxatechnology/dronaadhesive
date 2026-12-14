@@ -112,20 +112,20 @@ export function initHero3DStage(): void {
   }
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.15);
+  const rimLight = new THREE.DirectionalLight(0xffe4c4, 1.15);
   rimLight.position.set(-2.8, 1.4, -2.2);
   scene.add(rimLight);
 
-  const accentGlow = new THREE.PointLight(0xe8641c, 1.35, 6);
+  const accentGlow = new THREE.PointLight(0xc84b17, 1.35, 6);
   accentGlow.position.set(1.75, -0.7, 1.2);
   scene.add(accentGlow);
 
-  // Subtle architectural studio disc pedestal
+  // Architectural basalt stone pedestal with kiln-copper halo ring
   const plinthGeo = new THREE.CylinderGeometry(0.95, 1.02, 0.06, 48);
   const plinthMat = new THREE.MeshStandardMaterial({
-    color: 0x0f193b,
-    metalness: 0.35,
-    roughness: 0.48,
+    color: 0x26201b,
+    metalness: 0.3,
+    roughness: 0.52,
   });
   const plinth = new THREE.Mesh(plinthGeo, plinthMat);
   plinth.position.y = -0.92;
@@ -134,10 +134,10 @@ export function initHero3DStage(): void {
 
   const ringGeo = new THREE.RingGeometry(0.96, 0.99, 64);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xe8641c,
+    color: 0xc84b17,
     side: THREE.DoubleSide,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.78,
   });
   const ring = new THREE.Mesh(ringGeo, ringMat);
   ring.rotation.x = -Math.PI / 2;
@@ -400,7 +400,7 @@ export function initScroll3DStory(): void {
   keyLight.position.set(2.5, 3.0, 3.0);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.05);
+  const fillLight = new THREE.DirectionalLight(0xfff1dc, 1.05);
   fillLight.position.set(-2.5, 1.2, -2.5);
   scene.add(fillLight);
 

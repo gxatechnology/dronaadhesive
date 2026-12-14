@@ -23,7 +23,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-tile-adhesive-type-2-grey.glb',
     fallbackImage: '/assets/images/products/colmet-tile-adhesive-type-2-grey.webp',
     fallbackAlt: 'Colmet Tile Adhesive Type-2 Grey 20 kg bag',
-    accentColor: '#24398f',
+    accentColor: '#c84b17',
     summary: 'Polymer modified adhesive for wall and floor tile installation in grey shade.',
   },
   {
@@ -36,7 +36,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-tile-adhesive-type-3-white.glb',
     fallbackImage: '/assets/images/products/colmet-tile-adhesive-type-3-white.webp',
     fallbackAlt: 'Colmet Tile Adhesive Type-3 White 20 kg bag',
-    accentColor: '#d98218',
+    accentColor: '#b87318',
     summary: 'Polymer modified white adhesive for interior and exterior tile and marble fixing.',
   },
   {
@@ -49,7 +49,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-tile-adhesive-type-1-grey.glb',
     fallbackImage: '/assets/images/products/colmet-tile-adhesive-type-1-grey.webp',
     fallbackAlt: 'Colmet Tile Adhesive Type-1 Grey 20 kg bag',
-    accentColor: '#e8641c',
+    accentColor: '#a73b0e',
     summary: 'Polymer modified adhesive for wall and floor tiles, supplied in grey shade.',
   },
   {
@@ -62,7 +62,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-tile-adhesive-type-4-grey.glb',
     fallbackImage: '/assets/images/products/colmet-tile-adhesive-type-4-grey.webp',
     fallbackAlt: 'Colmet Tile Adhesive Type-4 Grey 20 kg bag',
-    accentColor: '#0f766e',
+    accentColor: '#3e5242',
     summary: 'Polymer modified adhesive in grey shade for interior and exterior applications.',
   },
   {
@@ -75,7 +75,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-aac-blocks-laying-adhesive.glb',
     fallbackImage: '/assets/images/products/colmet-aac-blocks-laying-adhesive.webp',
     fallbackAlt: 'Colmet AAC Blocks Laying Adhesive XD-400BL 25 kg bag',
-    accentColor: '#475569',
+    accentColor: '#635a52',
     summary: 'High performance polymer modified adhesive designed for interior and exterior AAC block masonry.',
   },
   {
@@ -88,7 +88,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-type-5-epoxy-grout-kit.glb',
     fallbackImage: '/assets/images/products/colmet-type-5-epoxy-grout-kit.webp',
     fallbackAlt: 'Colmet Type-5 Epoxy Grout Kit XDR300R2T 5 kg bucket',
-    accentColor: '#d98218',
+    accentColor: '#b87318',
     summary: 'Three-component epoxy grout kit providing chemical and stain resistance for tile joints 1.5mm to 15mm.',
   },
   {
@@ -101,7 +101,7 @@ export const MODELS_3D: Model3DAsset[] = [
     modelPath: '/assets/models/colmet-damp-proof-protect.glb',
     fallbackImage: '/assets/images/products/colmet-damp-proof-protect.webp',
     fallbackAlt: 'Colmet Damp Proof Protect XDP-301 1 kg bucket',
-    accentColor: '#e8641c',
+    accentColor: '#c84b17',
     summary: 'Single component elastomeric acrylic polymer waterproofing coating for exterior damp protection.',
   },
 ];

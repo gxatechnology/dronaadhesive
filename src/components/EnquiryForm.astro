@@ -186,6 +186,15 @@ const endpoint = variant === 'dealer' ? '/api/dealer-enquiry' : '/api/enquiry';
 </script>
 
 <style>
+  .enquiry-box {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .enquiry-form {
+    min-width: 0;
+    max-width: 100%;
+  }
   .enquiry-box__head {
     margin-bottom: 1.35rem;
     padding-bottom: 1rem;
@@ -214,6 +223,7 @@ const endpoint = variant === 'dealer' ? '/api/dealer-enquiry' : '/api/enquiry';
     min-height: 18px;
     margin-top: 0.2rem;
     flex-shrink: 0;
+    accent-color: var(--accent);
   }
   .form-actions {
     display: flex;

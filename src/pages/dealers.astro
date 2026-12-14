@@ -77,7 +77,9 @@ import { COMPANY, buildWhatsAppUrl } from '../data/company';
         </div>
       </div>
 
-      <EnquiryForm variant="dealer" idPrefix="dealer" />
+      <div id="dealer-enquiry-form">
+        <EnquiryForm variant="dealer" idPrefix="dealer" />
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -88,6 +90,9 @@ import { COMPANY, buildWhatsAppUrl } from '../data/company';
     grid-template-columns: 0.9fr 1.15fr;
     gap: clamp(1.75rem, 4vw, 3rem);
     align-items: start;
+  }
+  .dealer-grid > :global(*) {
+    min-width: 0;
   }
   @media (max-width: 960px) {
     .dealer-grid {
@@ -120,8 +125,8 @@ import { COMPANY, buildWhatsAppUrl } from '../data/company';
     font-size: 0.88rem;
   }
   .dealer-direct {
-    background-color: var(--brand-tint);
-    border-color: #c7d4f2;
+    background-color: var(--secondary-tint);
+    border-color: var(--secondary-border);
   }
   .dealer-direct h3 {
     margin-bottom: 0.3rem;

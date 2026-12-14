@@ -96,7 +96,7 @@ function initViewerInstance(root: HTMLElement): void {
     scene.environment = envTex;
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-    const defaultCamPos = new THREE.Vector3(0.3, 0.22, isMobile ? 2.95 : 3.25);
+    const defaultCamPos = new THREE.Vector3(0.32, isMobile ? 0.28 : 0.25, isMobile ? 3.55 : 3.25);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, canvas!);
@@ -125,16 +125,16 @@ function initViewerInstance(root: HTMLElement): void {
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xf6e3c8, 1.1);
     rimLight.position.set(-2.6, 1.8, -2.4);
     scene.add(rimLight);
 
-    // Pedestal base
+    // Warm travertine studio pedestal base
     const baseGeo = new THREE.CylinderGeometry(0.86, 0.94, 0.07, 48);
     const baseMat = new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      metalness: 0.15,
-      roughness: 0.55,
+      color: 0xdad2c6,
+      metalness: 0.12,
+      roughness: 0.6,
     });
     const baseMesh = new THREE.Mesh(baseGeo, baseMat);
     baseMesh.position.y = -0.9;
